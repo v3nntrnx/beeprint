@@ -1,0 +1,88 @@
+// ============================================================================
+// Hive UI design tokens — single source of truth for the design system.
+//
+// Phase B establishes these tokens with the CURRENT values, so the rendered
+// look is unchanged. Later phases re-value them (Hive palette) without touching
+// individual rules. Colors are CSS custom properties (runtime-settable, so the
+// dark theme can override them); rgba() colors use channel-triplet tokens
+// (e.g. --rgb-wood) consumed as rgba(var(--rgb-wood), <alpha>).
+// ============================================================================
+
+:root {
+  // --------------------------------------------------------------------------
+  // Core palette (semantic). Phase C re-values these for the Hive UI palette.
+  // --------------------------------------------------------------------------
+  --sky1: #69c5e8;          // bright sky accent
+  --sky2: #dff6fb;          // pale sky wash
+  --aqua: #17aeb1;          // primary aqua accent
+  --honey: #ffd23d;         // primary honey yellow
+  --honey2: #a9651c;        // deep honey / amber-brown
+  --ink: #352b1e;           // primary text (bark)
+  --ink2: #625541;          // muted text
+  --ok: #328447;            // success / done
+  --bad: #b43e36;           // error / danger
+  --red: #d65045;           // red pollen / extract accent
+  --blue: #3989bd;          // blue pollen / extract accent
+
+  // --------------------------------------------------------------------------
+  // Structural colors (currently hard-coded across rules).
+  // --------------------------------------------------------------------------
+  --bg: #7bc5d5;                    // page background behind the artwork
+  --wood-border: #93612b;           // panel / card border
+  --wood-shadow: #795126;           // hard offset shadow under raised panels
+  --panel-top: #fffef5;             // raised panel gradient, top stop
+  --panel-bottom: #fff9e3;          // raised panel gradient, bottom stop
+  --white: #fff;                    // pure white (highlights, text on dark)
+  --brown-deep: #6b3f00;            // dark brown text on honey
+  --brown-ink: #4a2c00;             // near-black brown
+  --tan: #d5bd85;                   // muted tan line / divider
+  --tan-soft: #e8d8b8;              // soft tan
+  --tan-deep: #a68b4c;              // deeper tan
+  --honey-bright: #ffd34a;          // bright honey highlight
+  --honey-mid: #f2a51c;             // mid honey (gradient stop)
+  --honey-pale: #fff1a7;            // pale honey wash
+  --cream: #fff9e6;                 // cream surface wash
+  --scrollbar-rgb: 135 82 27;       // #87521b as channels (scrollbar thumb)
+
+  // Dark theme surfaces (overridden again under html[data-theme="dark"]).
+  --dark-bg: #111820;               // dark page background
+  --dark-surface: #232c36;          // dark panel surface
+  --dark-surface-2: #202832;        // dark overlay / toolbar surface
+  --dark-border: #52616d;           // dark border
+  --dark-shadow: #10161c;           // dark hard shadow
+  --dark-ink: #f0eadc;              // dark primary text
+  --dark-ink2: #c1b9aa;             // dark muted text
+
+  // --------------------------------------------------------------------------
+  // Spacing
+  // --------------------------------------------------------------------------
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+
+  // --------------------------------------------------------------------------
+  // Radii
+  // --------------------------------------------------------------------------
+  --radius-xs: 3px;
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  // --------------------------------------------------------------------------
+  // Outlines & shadows (sticker look: dark outline + small hard offset shadow)
+  // --------------------------------------------------------------------------
+  --outline-width: 1px;
+  --shadow-raised: 0 3px 0 var(--wood-shadow), inset 0 1px 0 var(--white);
+  --shadow-raised-dark: 0 3px 0 var(--dark-shadow), inset 0 1px 0 rgba(255, 255, 255, .04);
+
+  // --------------------------------------------------------------------------
+  // Layout
+  // --------------------------------------------------------------------------
+  --sidebar-width: 290px;
+}

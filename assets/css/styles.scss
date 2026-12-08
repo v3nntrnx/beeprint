@@ -1,3 +1,5 @@
+@use "tokens";
+
 // Self-hosted display fonts (OFL). Subset to the characters the UI uses;
 // glyphs outside the subset (emoji, symbols) fall back to the system font,
 // exactly as they did with the previous Google Fonts latin subsets.
@@ -54,25 +56,7 @@ $raised-shadow: 0 3px 0 $wood-shadow, inset 0 1px 0 #fff;
   object-position: center;
 }
 
-:root {
-  --sky1: #69c5e8;
-  --sky2: #dff6fb;
-  --aqua: #17aeb1;
-  --honey: #ffd23d;
-  --honey2: #a9651c;
-  --ink: #352b1e;
-  --ink2: #625541;
-  --ok: #328447;
-  --bad: #b43e36;
-  --red: #d65045;
-  --blue: #3989bd;
-  --sidebar-width: 290px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 20px;
-}
+// Design tokens now live in _tokens.scss (imported via @use at the top).
 
 * {
   box-sizing: border-box;

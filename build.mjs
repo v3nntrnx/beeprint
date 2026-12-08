@@ -129,6 +129,7 @@ mkdirSync(dist, { recursive: true });
 cpSync(join(root, "assets"), join(dist, "assets"), { recursive: true });
 // Sass sources are build inputs, not something the deployed site needs.
 rmSync(join(dist, "assets", "css", "styles.scss"), { force: true });
+rmSync(join(dist, "assets", "css", "_tokens.scss"), { force: true });
 
 // Bundle app.js and core.js into one minified ES module.
 await esbuild({
