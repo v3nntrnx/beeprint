@@ -1,3 +1,35 @@
+// Self-hosted display fonts (OFL). Subset to the characters the UI uses;
+// glyphs outside the subset (emoji, symbols) fall back to the system font,
+// exactly as they did with the previous Google Fonts latin subsets.
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/fredoka-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/fredoka-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fredoka";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/fredoka-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Lilita One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/lilita-one-400.woff2") format("woff2");
+}
+
 $wood-border: #93612b;
 $wood-shadow: #795126;
 $panel-gradient: linear-gradient(180deg, #fffef5 0%, #fff9e3 100%);
