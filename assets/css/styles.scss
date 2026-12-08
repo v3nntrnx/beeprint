@@ -2235,10 +2235,10 @@ input {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
     gap: 6px;
     padding: 6px;
-    border: 1px solid #93612b;
-    border-radius: 10px;
-    background: #fff9e6;
-    box-shadow: 0 2px 5px #352b1e33
+    border: 1px solid var(--wood-border);
+    border-radius: var(--radius-lg);
+    background: var(--cream);
+    box-shadow: 0 2px 5px rgb(var(--ink-rgb) / .2)
   }
 
   .mobile-view-tabs button {
@@ -2247,9 +2247,9 @@ input {
   }
 
   .mobile-view-tabs button[aria-pressed="true"] {
-    border-color: #6aa9b2;
-    color: #075c61;
-    background: #d7f0ee
+    border-color: var(--teal-muted);
+    color: var(--teal-dark);
+    background: var(--mint-soft)
   }
 
   .mobile-view-tabs .mobile-help-button {
@@ -2335,10 +2335,10 @@ input {
 
   .mobile-graph-controls .graph-toolbar {
     padding: 10px;
-    border: 1px solid #93612b;
-    border-radius: 12px;
-    background: #fff9e6;
-    box-shadow: 0 3px 0 #795126, inset 0 1px 0 #fff
+    border: 1px solid var(--wood-border);
+    border-radius: var(--radius-xl);
+    background: var(--cream);
+    box-shadow: var(--shadow-raised)
   }
 
   .mobile-graph-controls .graph-toolbar .ctl {
