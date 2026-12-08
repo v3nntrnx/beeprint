@@ -14,7 +14,7 @@
   // --------------------------------------------------------------------------
   --sky1: #69c5e8;          // bright sky accent
   --sky2: #dff6fb;          // pale sky wash
-  --aqua: #17aeb1;          // primary aqua accent
+  --aqua: #c77a0a;          // warm amber accent (hover borders)
   --honey: #f6b73c;         // primary honey yellow (Hive palette)
   --honey2: #a9651c;        // deep honey / amber-brown
   --ink: #3b2410;           // primary text (Hive bark)
@@ -38,22 +38,22 @@
   --brown-ink: #4a2c00;             // near-black brown
   --tan: #d5bd85;                   // muted tan line / divider
   --tan-soft: #e8d8b8;              // soft tan
-  --tan-wash: #f6f0dc;              // pale tan wash (purchase summary bg)
+  --tan-wash: #fff6dc;              // pale cream wash (purchase summary bg)
   --tan-deep: #a68b4c;              // deeper tan
-  --honey-bright: #ffd34a;          // bright honey highlight
-  --honey-mid: #f2a51c;             // mid honey (gradient stop)
-  --honey-mid-alt: #efa719;         // near --honey-mid (craft button gradient bottom)
-  --honey-pale: #fff1a7;            // pale honey wash
-  --honey-light: #fff2a8;           // lightest honey (progress gradient top)
-  --honey-soft: #ffdc61;            // soft honey (brand gradient)
-  --honey-soft-alt: #ffdc65;        // near --honey-soft (segmented control "on")
-  --honey-warm: #ffd03e;            // warm honey (brand gradient end)
-  --honey-glow: #ffe28a;            // soft gold (selected goal bg)
-  --honey-glow-alt: #ffe68a;        // near --honey-glow (craft dialog button)
-  --honey-warm-alt: #ffd044;        // near --honey-warm (craft dialog button)
-  --honey-cream-alt: #fff3ce;       // near --honey-cream (honey warning bg)
-  --honey-gold: #ffdf71;            // bright honey gold (canister)
-  --honey-wash: #fff6c9;            // pale honey wash (edge label bg)
+  --honey-bright: #f8c85c;          // bright honey highlight
+  --honey-mid: #e39a1e;             // mid honey (gradient stop)
+  --honey-mid-alt: #e39a1e;         // mid honey (craft button gradient bottom)
+  --honey-pale: #fff3c4;            // pale honey wash
+  --honey-light: #fff3c4;           // lightest honey (progress gradient top)
+  --honey-soft: #f8c85c;            // soft honey (brand gradient)
+  --honey-soft-alt: #f8c85c;        // soft honey (segmented control "on")
+  --honey-warm: #f6b73c;            // warm honey (brand gradient end)
+  --honey-glow: #ffe08a;            // soft gold (selected goal bg)
+  --honey-glow-alt: #ffe08a;        // soft gold (craft dialog button)
+  --honey-warm-alt: #f6b73c;        // warm honey (craft dialog button)
+  --honey-cream-alt: #fff3ce;       // warm cream (honey warning bg)
+  --honey-gold: #f8c85c;            // bright honey gold (canister)
+  --honey-wash: #fff6dc;            // pale honey wash (edge label bg)
   --gold: #c18a2e;                  // metallic gold (brand border)
   --gold-mid: #ad741f;              // mid gold (guide list marker)
   --gold-deep: #9b791c;             // dark gold/olive (edge label stroke)
@@ -73,37 +73,37 @@
   --code-bg: #29261f;               // dark warm background (code block)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
-  --cream-white: #fffdf5;           // warm-white surface (near --warm-white-rgb)
-  --forest: #17251a;                // dark green-black text (graph legend/pan)
+  --cream-white: #fffdf7;           // warm-white surface (matches --warm-white-rgb)
+  --forest: #3b2410;                // bark text (graph legend/pan)
   --brown-mid: #52300d;             // mid brown (legend arrow)
   --brown-title: #5a3500;           // dark brown heading text
   --brown-sub: #7a4b00;             // brown sub-heading text
   --brown-amber: #78520c;           // brown-amber (honey warning text)
-  --sky-mid: #8fcde0;               // mid sky (progress track border)
-  --sky-soft: #b8e2ef;              // soft sky (list row divider)
-  --sky-pale: #d3eef6;              // pale sky wash (progress track fill)
-  --frost: #effaff;                 // icy white-blue (button gradient)
-  --frost-deep: #d1ebf3;            // icy blue (button gradient end)
-  --cyan-pale: #ddfaff;             // pale cyan (logo gradient)
-  --cyan-bright: #6bd3e8;           // bright cyan (logo gradient edge)
-  --cyan-wash: #e8f7f9;             // pale cyan wash (secondary button/surface bg)
-  --cyan-wash-2: #f3fbfc;           // pale cyan (craft card bg; near --cyan-wash)
-  --cyan-mist: #eaf8fa;             // pale cyan (goal bg; near --cyan-wash)
-  --cyan-muted: #91c8d0;            // muted cyan (secondary button border)
-  --cyan-soft: #9bcbd2;             // soft cyan (goal border; near --cyan-muted)
-  --teal-deep: #08776e;             // deep teal (step numbers, select border)
-  --teal-mid: #168d98;              // mid teal (resizer hover, links, focus)
-  --teal-bright: #21a9ae;           // bright teal (resizer handle)
-  --teal-green: #138b7c;            // teal-green (checked select, gradient)
-  --teal-muted: #6aa9b2;            // muted teal (secondary button border)
-  --teal-dark: #075c61;             // very dark teal (hover/active text)
-  --teal-heading: #24686a;          // dark teal (empty-plan heading)
-  --teal-slate: #37565b;            // dark gray-teal (recipe toggle text)
-  --teal-fog: #9eb4b6;              // muted gray-teal (recipe toggle border)
-  --teal-mist: #9abfc2;             // muted teal (empty-plan border)
-  --mint-pale: #e5f7f5;             // pale mint (recipe toggle hover bg)
-  --mint-soft: #d7f0ee;             // soft mint (guide link hover bg)
-  --mint-wash: #f5fcf9;             // pale mint (empty-plan bg)
+  --sky-mid: #e8cf9a;               // mid sand (progress track border)
+  --sky-soft: #f0e2c4;              // soft sand (list row divider)
+  --sky-pale: #fff1c2;              // pale honey wash (progress track fill)
+  --frost: #fff6dc;                 // warm cream (button gradient)
+  --frost-deep: #ffe9b0;            // warm honey (button gradient end)
+  --cyan-pale: #fff1a7;             // pale honey (logo gradient)
+  --cyan-bright: #f0b030;           // honey gold (logo gradient edge)
+  --cyan-wash: #fff3ce;             // warm cream wash (secondary button/surface bg)
+  --cyan-wash-2: #fffaf0;           // warm cream (craft card bg)
+  --cyan-mist: #fff6e0;             // warm cream (goal bg)
+  --cyan-muted: #e0c988;            // sand border (secondary button border)
+  --cyan-soft: #e8d3a0;             // sand border (goal border)
+  --teal-deep: #8a5200;             // dark amber (step numbers, select border)
+  --teal-mid: #a15e00;              // amber (resizer hover, links, focus)
+  --teal-bright: #e0a423;           // honey gold (resizer handle)
+  --teal-green: #a15e00;            // amber fill (checked select, gradient)
+  --teal-muted: #c2a268;            // sand border (secondary button border)
+  --teal-dark: #7a4600;             // dark amber (hover/active text)
+  --teal-heading: #8a5200;          // dark amber (empty-plan heading)
+  --teal-slate: #6b4a2a;            // bark muted (recipe toggle text)
+  --teal-fog: #d8bd8a;              // sand border (recipe toggle border)
+  --teal-mist: #d6b87f;             // sand dashed border (empty-plan border)
+  --mint-pale: #fff3ce;             // warm cream (recipe toggle hover bg)
+  --mint-soft: #fff0c2;             // warm honey wash (guide link hover bg)
+  --mint-wash: #fffaf0;             // warm cream (empty-plan bg)
   --btn-teal-top: #f8c85c;          // primary button gradient, top (honey light)
   --btn-teal-bottom: #f6b73c;       // primary button gradient, bottom (honey)
   --btn-teal-border: #3b2410;       // primary button border (bark)
@@ -113,7 +113,7 @@
   --btn-mint-bottom: #e39a1e;       // info button gradient, bottom
   --btn-mint-border: #3b2410;       // info button border
   --btn-mint-shadow: #a9651c;       // info button shadow
-  --edge-teal: #2a7f8f;             // graph edge stroke
+  --edge-teal: #b5761a;             // graph edge stroke (warm amber)
   --edge-hot: #ce790e;              // highlighted graph edge stroke
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
@@ -122,12 +122,12 @@
   --brown-warm-rgb: 104 66 23;      // #684217 (progress bar inset shadow, alpha)
   --backdrop-rgb: 38 48 48;         // #263030 (dialog backdrop, alpha)
   --shade-rgb: 25 36 39;            // #192427 (tutorial shade, alpha)
-  --forest-rgb: 23 37 26;           // #17251a (tutorial card shadow, alpha)
+  --forest-rgb: 42 24 8;            // #2a1808 (tutorial card shadow, alpha)
   --pale-yellow-rgb: 255 248 168;   // #fff8a8 (tutorial target glow, alpha)
   --black-rgb: 0 0 0;               // #000 (dark-theme shadows / text-shadows)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 59 36 16;              // #3b2410 (bark: soft ink shadows)
-  --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
+  --warm-white-rgb: 255 253 247;    // #fffdf7 (scroller / graph-pan / dialog, matches --cream-white)
   --honey-rgb: 246 183 60;          // #f6b73c (honey glows / tints)
   --honey-bright-rgb: 248 200 92;   // #f8c85c (edge hot glow, alpha)
   --amber-glow-rgb: 227 154 30;     // #e39a1e (focus-selected glow, alpha)
@@ -171,7 +171,7 @@
   --dark-save-enabled-border: #527d5b; // dark save-enabled border
   --dark-on-border: #c39a43;        // dark selected toggle border
   --dark-goal-on-border: #d3a33c;   // dark selected goal border
-  --dark-select-checked-border: #68c4b8; // dark checked select border
+  --dark-select-checked-border: #f6b73c; // dark checked select border (honey)
   --dark-elabbg-stroke: #8a754f;    // dark edge-label bg stroke
   --dark-shadow: #0f1820;           // dark hard shadow (Hive outline)
   --dark-ink: #fff1cc;              // dark primary text (Hive text)
@@ -186,9 +186,9 @@
   --dark-goal-on-after: #ffe29a;    // dark selected-goal caret
   --dark-warning-text: #f3d992;     // dark honey-warning text
   --dark-save-enabled-text: #a9e3b2; // dark save-enabled text
-  --dark-teal-text: #8de0d9;        // dark teal link / accent text
+  --dark-teal-text: #f6b73c;        // dark link / accent text (honey)
   --dark-step-text: #edb24a;        // dark tutorial step text (Hive amber-light)
-  --dark-edge: #70b9c9;             // dark graph edge stroke
+  --dark-edge: #e0b055;             // dark graph edge stroke (warm honey)
   --dark-edge-hot: #f1b94c;         // dark highlighted edge stroke
 
   // --------------------------------------------------------------------------
