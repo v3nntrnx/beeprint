@@ -1224,12 +1224,21 @@ function goalPct(g) {
   return purchasedGoals.has(g) ? 0 : goalProgress(D, inv, g, GOAL_GROSS[g], { gatherOnly: hiddenCraftItems });
 }
 
+// Goal badge elements are recreated by buildChips, so cache them and clear the
+// cache there. Writing only on change avoids redundant DOM mutations each render.
+const goalBadgeCache = new Map();
 function updateGoalProgressBadges() {
   if (app.classList.contains("compact-sidebar")) return;
   for (const goal of Object.keys(D.goals)) {
-    const progress = $("gp-" + goal);
-    if (!progress || progress.parentElement.hidden) continue;
-    progress.textContent = goalPct(goal).toFixed(0) + "%";
+    let progress = goalBadgeCache.get(goal);
+    if (!progress) {
+      progress = $("gp-" + goal);
+      if (!progress) continue;
+      goalBadgeCache.set(goal, progress);
+    }
+    if (progress.parentElement.hidden) continue;
+    const text = goalPct(goal).toFixed(0) + "%";
+    if (progress.textContent !== text) progress.textContent = text;
   }
 }
 
@@ -1505,6 +1514,7 @@ function listRow(k, value, pct, done) {
 let goalSearchTimer = 0;
 function buildChips() {
   clearTimeout(goalSearchTimer); goalSearchTimer = 0;
+  goalBadgeCache.clear();
   const c = $("goals"); c.replaceChildren();
   const groups = new Map();
   for (const [g, v] of Object.entries(D.goals)) {
