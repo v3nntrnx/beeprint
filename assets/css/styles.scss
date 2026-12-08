@@ -1906,7 +1906,7 @@ input {
 
 .goal-crafting-time {
   margin-top: 4px;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: .72rem;
   font-weight: 700
 }
@@ -1915,8 +1915,8 @@ input {
   margin-top: 9px;
   padding: 6px 10px;
   border-color: var(--honey2);
-  color: #4a2c00;
-  background: linear-gradient(180deg, #fff1a7 0%, #ffd34a 100%);
+  color: var(--brown-ink);
+  background: linear-gradient(180deg, var(--honey-pale) 0%, var(--honey-bright) 100%);
   font-weight: 700
 }
 
@@ -1938,7 +1938,7 @@ input {
   min-height: 240px;
   overflow: hidden;
   border-radius: 8px;
-  background: #fff
+  background: var(--white)
 }
 
 .progression-guide-frame-wrap iframe {
@@ -1962,7 +1962,7 @@ input {
 }
 
 .item-guide-dialog-head h2 {
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: 1.3rem
 }
 
@@ -1978,25 +1978,25 @@ input {
 
 .item-guide-details {
   padding: 10px 0 12px;
-  border-bottom: 1px solid #e8d8b8
+  border-bottom: 1px solid var(--tan-soft)
 }
 
 .item-guide-requirements {
-  border: 1px solid #e8d8b8;
+  border: 1px solid var(--tan-soft);
   border-radius: 8px;
-  background: #fffdf5
+  background: var(--cream-white)
 }
 
 .item-guide-requirements summary {
   padding: 8px 10px;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: .88rem;
   font-weight: 700;
   cursor: pointer
 }
 
 .item-guide-requirements[open] summary {
-  border-bottom: 1px solid #e8d8b8
+  border-bottom: 1px solid var(--tan-soft)
 }
 
 .item-guide-requirements .goal-cost-list {
@@ -2006,7 +2006,7 @@ input {
 .item-guide-details h3,
 .item-guide-ways h3 {
   margin: 0 0 8px;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: .95rem
 }
 
@@ -2030,7 +2030,7 @@ input {
 }
 
 .item-guide-ways li::marker {
-  color: #ad741f
+  color: var(--gold-mid)
 }
 
 .item-guide-source-note {
@@ -2049,10 +2049,10 @@ input {
   align-items: center;
   justify-content: center;
   padding: 5px 9px;
-  border: 1px solid #91c8d0;
-  border-radius: 7px;
-  color: #075c61;
-  background: #e8f7f9;
+  border: 1px solid var(--cyan-muted);
+  border-radius: var(--radius-md);
+  color: var(--teal-dark);
+  background: var(--cyan-wash);
   font-size: .76rem;
   font-weight: 700;
   text-decoration: none
@@ -2061,7 +2061,7 @@ input {
 .item-guide-link:hover,
 .item-guide-link:focus-visible {
   border-color: var(--aqua);
-  background: #d7f0ee
+  background: var(--mint-soft)
 }
 
 .goal-cost-list {
@@ -2100,12 +2100,12 @@ input {
   min-width: 0;
   overflow: visible;
   padding: var(--space-4);
-  border-radius: 12px
+  border-radius: var(--radius-xl)
 }
 
 .panel h2 {
   font-size: 1.2rem;
-  color: #b36b00;
+  color: var(--amber);
   margin-bottom: 6px
 }
 
@@ -2114,7 +2114,7 @@ input {
   grid-template-columns: 1fr auto;
   gap: 2px 12px;
   padding: 10px 0;
-  border-top: 1px solid #b8e2ef
+  border-top: 1px solid var(--sky-soft)
 }
 
 .row:first-of-type {
