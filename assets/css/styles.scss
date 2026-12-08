@@ -326,6 +326,7 @@ body.graph-panning {
   }
 
   .brand>div:not(.logo),
+  .brand::before,
   .drip,
   .side .in>h2,
   .goal-filters,
@@ -458,6 +459,36 @@ body.graph-panning {
   width: 100%;
   height: 32px;
   margin-top: -1px
+}
+
+.drip path {
+  fill: var(--honey)
+}
+
+// Bee-stripe accents (header + dividers only, never behind text).
+.brand::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  right: 58px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(135deg, var(--honey) 0 9px, var(--brown-title) 9px 18px);
+  opacity: .9;
+  pointer-events: none
+}
+
+.side h2::after,
+.panel h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: var(--radius-pill);
+  background: repeating-linear-gradient(135deg, var(--honey) 0 7px, var(--brown-title) 7px 14px);
+  opacity: .85
 }
 
 .side .in {
@@ -686,6 +717,16 @@ body.graph-panning {
   display: block;
   width: 100%;
   height: 100%
+}
+
+.ticket-face {
+  fill: var(--honey-bright);
+  stroke: var(--wood-shadow)
+}
+
+.ticket-lines {
+  fill: none;
+  stroke: var(--wood-shadow)
 }
 
 .ticket-balance input {
@@ -1034,14 +1075,41 @@ select:focus-visible {
 
 .graph-craft-time {
   flex: none;
-  padding: 6px 10px;
-  border: 1px solid var(--tan);
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: var(--outline-width) solid var(--wood-border);
+  border-radius: var(--radius-pill);
   color: var(--brown-deep);
-  background: var(--cream-white);
-  font-size: .82rem;
+  background: linear-gradient(180deg, var(--honey-bright) 0%, var(--honey) 100%);
+  box-shadow: 0 2px 0 var(--wood-shadow);
+  font-size: .86rem;
   font-weight: 700;
   white-space: nowrap
+}
+
+.graph-craft-time[hidden] {
+  display: none
+}
+
+.blender-chip-icon {
+  width: 18px;
+  height: 18px;
+  flex: none
+}
+
+.blender-lid,
+.blender-bubble {
+  fill: var(--brown-deep)
+}
+
+.blender-jar {
+  fill: var(--honey-bright)
+}
+
+.blender-honey {
+  fill: var(--honey-mid)
 }
 
 .graph-legend {
@@ -1632,9 +1700,10 @@ input {
 }
 
 .bar {
-  height: 7px;
-  background: var(--sky-pale);
-  border-radius: 4px;
+  height: 9px;
+  background: var(--honey-wash);
+  border: 1px solid var(--tan-deep);
+  border-radius: var(--radius-pill);
   overflow: hidden;
   margin: 6px 0 1px;
   box-shadow: inset 0 1px 2px rgb(var(--brown-warm-rgb) / .3333)
@@ -1643,8 +1712,9 @@ input {
 .bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--radius-pill);
   transition: width .3s;
+  box-shadow: inset 0 1px 0 rgb(var(--white-rgb) / .5);
   background: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 45%, var(--honey-mid) 100%)
 }
 
@@ -2403,8 +2473,16 @@ input {
   }
 }
 
+:focus-visible {
+  outline: 3px solid var(--honey2);
+  outline-offset: 2px
+}
+
 @media(prefers-reduced-motion:reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important
   }
 }
@@ -2481,6 +2559,25 @@ html[data-theme="dark"] .graph-zoom {
   color: var(--ink);
   border-color: var(--dark-border-2);
   background: var(--dark-surface-3)
+}
+
+html[data-theme="dark"] .blender-lid,
+html[data-theme="dark"] .blender-bubble {
+  fill: var(--dark-ink)
+}
+
+html[data-theme="dark"] .blender-jar {
+  fill: var(--honey)
+}
+
+html[data-theme="dark"] .blender-honey {
+  fill: var(--dark-surface)
+}
+
+html[data-theme="dark"] .brand::before,
+html[data-theme="dark"] .side h2::after,
+html[data-theme="dark"] .panel h2::after {
+  background: repeating-linear-gradient(135deg, var(--honey) 0 9px, var(--dark-bg) 9px 18px)
 }
 
 html[data-theme="dark"] .graph-zoom button,
@@ -2667,6 +2764,7 @@ html[data-theme="dark"] .row {
 }
 
 html[data-theme="dark"] .bar {
+  border-color: var(--dark-border-2);
   background: var(--dark-bar-bg);
   box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .55)
 }

@@ -1670,8 +1670,9 @@ function render(autoFit = false) {
   const required = selectedFocusKey ? requiredNodeKeys(selectedFocusKey) : null;
   const totalMinutes = totalCraftingMinutes(P);
   const totalCraftTime = $("craft-time-total");
+  const totalCraftTimeText = $("craft-time-text");
   totalCraftTime.hidden = totalMinutes === 0;
-  totalCraftTime.textContent = "Blender time: " + formatCraftingTime(totalMinutes);
+  totalCraftTimeText.textContent = "Blender time: " + formatCraftingTime(totalMinutes);
   if (document.activeElement !== ticketBalance) ticketBalance.value = num(inv.tickets || 0);
   const restoreSavedView = !autoFit && restoreGraphViewOnRender && savedGraphView;
   g.replaceChildren();
