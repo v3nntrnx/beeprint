@@ -1149,6 +1149,10 @@ function openPurchaseDialog(item) {
   quantityInput.select();
 }
 
+// Committing a slider value re-renders the graph, which replaces the element;
+// remember which card's slider to refocus so keyboard arrow keys keep working.
+let refocusSliderKey = null;
+
 function makeNode(k, P) {
   const it = D.items[k], recipe = D.recipes[k];
   const own = inv[k] || 0, need = remaining(P, k), pct = pctOf(P, k);
@@ -1238,7 +1242,28 @@ function makeNode(k, P) {
   n.append(h("div", "need " + (need === 0 ? "ok" : "todo"),
     need === 0 ? "✓ Covered" : (recipe && !hiddenCraftItems.has(k) ? "Craft " : "Gather ") + fmt(need) + " more"));
   n.append(h("div", "tiny", "of " + fmt(GROSS[k]) + " needed in total"));
-  const bar = h("div", "bar"), fill = h("i"); fill.style.width = pct + "%"; bar.append(fill); n.append(bar);
+  const sliderMax = Math.max(GROSS[k] || 0, own, 1);
+  const slider = h("input", "count-slider");
+  slider.type = "range";
+  slider.min = "0";
+  slider.max = String(sliderMax);
+  slider.step = "1";
+  slider.value = String(Math.min(own, sliderMax));
+  slider.style.setProperty("--pct", pct + "%");
+  slider.setAttribute("aria-label", it.name + " owned amount slider");
+  slider.oninput = () => {
+    const v = Number(slider.value);
+    input.value = k === "honey" ? fmt(v) : num(v);
+    slider.style.setProperty("--pct", (sliderMax ? (v / sliderMax) * 100 : 0) + "%");
+  };
+  slider.onchange = () => {
+    const v = Number(slider.value);
+    if (!Number.isSafeInteger(v) || v < 0) return;
+    refocusSliderKey = k;
+    send({ item: k, action: "set", amount: v });
+    refocusSliderKey = null;
+  };
+  n.append(slider);
 
   return n;
 }
@@ -1733,6 +1758,11 @@ function render(autoFit = false) {
   }
   scheduleDrawEdges();
   focusNode(null);
+  if (refocusSliderKey) {
+    const key = refocusSliderKey;
+    refocusSliderKey = null;
+    $("n-" + key)?.querySelector(".count-slider")?.focus({ preventScroll: true });
+  }
   if (autoFit) scheduleGraphViewSave();
   updateGoalProgressBadges();
 

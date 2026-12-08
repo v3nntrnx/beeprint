@@ -1718,9 +1718,83 @@ input {
   background: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 45%, var(--honey-mid) 100%)
 }
 
+// Draggable progress control: the filled track shows how much of the item is
+// done, and dragging the thumb sets the owned amount (the fill is driven by
+// --pct, set from the owned/total ratio in app.js).
+.count-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 24px;
+  margin: 4px 0 1px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer
+}
+
+.count-slider::-webkit-slider-runnable-track {
+  height: 10px;
+  border: 1px solid var(--tan-deep);
+  border-radius: var(--radius-pill);
+  background-color: var(--honey-wash);
+  background-image: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 45%, var(--honey-mid) 100%);
+  background-repeat: no-repeat;
+  background-size: var(--pct, 0%) 100%;
+  box-shadow: inset 0 1px 2px rgb(var(--brown-warm-rgb) / .3333)
+}
+
+.count-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -4px;
+  border: var(--outline-width) solid var(--wood-border);
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 100%);
+  box-shadow: 0 1px 0 var(--wood-shadow)
+}
+
+.count-slider::-moz-range-track {
+  height: 10px;
+  border: 1px solid var(--tan-deep);
+  border-radius: var(--radius-pill);
+  background-color: var(--honey-wash);
+  background-image: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 45%, var(--honey-mid) 100%);
+  background-repeat: no-repeat;
+  background-size: var(--pct, 0%) 100%;
+  box-shadow: inset 0 1px 2px rgb(var(--brown-warm-rgb) / .3333)
+}
+
+.count-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: var(--outline-width) solid var(--wood-border);
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 100%);
+  box-shadow: 0 1px 0 var(--wood-shadow)
+}
+
+.count-slider:focus-visible {
+  outline: 3px solid var(--honey2);
+  outline-offset: 3px;
+  border-radius: var(--radius-pill)
+}
+
 .node.ok .bar i,
 .row .done~.bar i {
   background: linear-gradient(180deg, var(--green-light) 0%, var(--green-mid) 48%, var(--green-strong) 100%)
+}
+
+.node.ok .count-slider::-webkit-slider-runnable-track {
+  background-image: linear-gradient(180deg, var(--green-light) 0%, var(--green-mid) 48%, var(--green-strong) 100%)
+}
+
+.node.ok .count-slider::-moz-range-track {
+  background-image: linear-gradient(180deg, var(--green-light) 0%, var(--green-mid) 48%, var(--green-strong) 100%)
 }
 
 .btns {
@@ -2407,6 +2481,10 @@ input {
     height: 1.5rem
   }
 
+  .graph .count-slider {
+    min-height: max(44px, calc(44px / var(--graph-zoom, 1)))
+  }
+
   .graph-toolbar {
     flex: 1 1 100%;
     flex-wrap: wrap;
@@ -2776,6 +2854,18 @@ html[data-theme="dark"] .row {
 html[data-theme="dark"] .bar {
   border-color: var(--dark-border-2);
   background: var(--dark-bar-bg);
+  box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .55)
+}
+
+html[data-theme="dark"] .count-slider::-webkit-slider-runnable-track {
+  border-color: var(--dark-border-2);
+  background-color: var(--dark-bar-bg);
+  box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .55)
+}
+
+html[data-theme="dark"] .count-slider::-moz-range-track {
+  border-color: var(--dark-border-2);
+  background-color: var(--dark-bar-bg);
   box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .55)
 }
 
