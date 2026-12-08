@@ -2417,8 +2417,8 @@ html[data-theme="dark"] {
 
 html[data-theme="dark"] body {
   color: var(--ink);
-  background-color: #111820;
-  background-image: linear-gradient(rgba(12, 17, 23, .84), rgba(12, 17, 23, .84)), url("../img/background.webp")
+  background-color: var(--dark-bg);
+  background-image: linear-gradient(rgb(var(--dark-overlay-rgb) / .84), rgb(var(--dark-overlay-rgb) / .84)), url("../img/background.webp")
 }
 
 html[data-theme="dark"] .side,
@@ -2427,44 +2427,44 @@ html[data-theme="dark"] .scroller,
 html[data-theme="dark"] .craft-dialog,
 html[data-theme="dark"] .tutorial-card {
   color: var(--ink);
-  border-color: #52616d;
-  background: #232c36;
-  box-shadow: 0 3px 0 #10161c, inset 0 1px 0 rgba(255, 255, 255, .04)
+  border-color: var(--dark-border);
+  background: var(--dark-surface);
+  box-shadow: var(--shadow-raised-dark)
 }
 
 html[data-theme="dark"] .graph-area {
-  background: rgba(25, 33, 42, .88)
+  background: rgb(var(--graph-area-dark-rgb) / .88)
 }
 
 html[data-theme="dark"] .graph-overlay,
 html[data-theme="dark"] .graph-focus-bar {
   color: var(--ink);
-  background: #202832
+  background: var(--dark-surface-2)
 }
 
 html[data-theme="dark"] .mobile-view-tabs {
-  border-color: #52616d;
-  background: #202832;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, .45)
+  border-color: var(--dark-border);
+  background: var(--dark-surface-2);
+  box-shadow: 0 2px 5px rgb(var(--black-rgb) / .45)
 }
 
 html[data-theme="dark"] .mobile-graph-controls .graph-toolbar {
-  border-color: #52616d;
-  background: #202832;
-  box-shadow: 0 3px 0 #10161c, inset 0 1px 0 rgba(255, 255, 255, .04)
+  border-color: var(--dark-border);
+  background: var(--dark-surface-2);
+  box-shadow: var(--shadow-raised-dark)
 }
 
 html[data-theme="dark"] .graph-legend {
-  color: #e2e8e9;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .9), 0 0 5px rgba(0, 0, 0, .65)
+  color: var(--dark-legend-text);
+  text-shadow: 0 1px 2px rgb(var(--black-rgb) / .9), 0 0 5px rgb(var(--black-rgb) / .65)
 }
 
 html[data-theme="dark"] .legend-step {
-  color: #8de0d9
+  color: var(--dark-teal-text)
 }
 
 html[data-theme="dark"] .legend-arrow {
-  color: #f2d394
+  color: var(--dark-gold-text)
 }
 
 html[data-theme="dark"] .legend-count,
@@ -2473,8 +2473,8 @@ html[data-theme="dark"] .graph-toolbar .ctl,
 html[data-theme="dark"] .graph-craft-time,
 html[data-theme="dark"] .graph-zoom {
   color: var(--ink);
-  border-color: #596875;
-  background: #2b3540
+  border-color: var(--dark-border-2);
+  background: var(--dark-surface-3)
 }
 
 html[data-theme="dark"] .graph-zoom button,
@@ -2483,34 +2483,34 @@ html[data-theme="dark"] .seg button,
 html[data-theme="dark"] .mobile-view-tabs button,
 html[data-theme="dark"] .storage-settings,
 html[data-theme="dark"] .credits-button {
-  color: #e0e9eb;
-  border-color: #60737f;
-  background: #303d48;
-  box-shadow: 0 2px 0 #111820, inset 0 1px 0 rgba(255, 255, 255, .05);
+  color: var(--dark-btn-text);
+  border-color: var(--dark-btn-border);
+  background: var(--dark-btn-bg);
+  box-shadow: 0 2px 0 var(--dark-bg), inset 0 1px 0 rgb(var(--white-rgb) / .05);
   text-shadow: none
 }
 
 html[data-theme="dark"] .seg button.on,
 html[data-theme="dark"] .mobile-view-tabs button[aria-pressed="true"] {
-  color: #fff0c1;
-  border-color: #c39a43;
-  background: #55431f
+  color: var(--dark-on-text);
+  border-color: var(--dark-on-border);
+  background: var(--dark-on-bg)
 }
 
 html[data-theme="dark"] .theme-toggle {
-  color: #e0e9eb
+  color: var(--dark-btn-text)
 }
 
 html[data-theme="dark"] .save-indicator {
-  color: #f2d394;
-  border-color: #8e7444;
-  background: #40351f
+  color: var(--dark-gold-text);
+  border-color: var(--dark-save-border);
+  background: var(--dark-save-bg)
 }
 
 html[data-theme="dark"] .save-indicator.saving-enabled {
-  color: #a9e3b2;
-  border-color: #527d5b;
-  background: #20372a
+  color: var(--dark-save-enabled-text);
+  border-color: var(--dark-save-enabled-border);
+  background: var(--dark-save-enabled-bg)
 }
 
 html[data-theme="dark"] .side h2,
@@ -2530,7 +2530,7 @@ html[data-theme="dark"] .item-guide-ways h3,
 html[data-theme="dark"] .item-guide-requirements summary,
 html[data-theme="dark"] .purchase-honey-option h3,
 html[data-theme="dark"] .tutorial-card h2 {
-  color: #f0c66c
+  color: var(--dark-heading)
 }
 
 html[data-theme="dark"] .goal,
@@ -2540,154 +2540,154 @@ html[data-theme="dark"] .purchase-payment-choice,
 html[data-theme="dark"] .recipe-plan-toggle,
 html[data-theme="dark"] .progression-guide-frame-wrap {
   color: var(--ink);
-  border-color: #526572;
-  background: #2b3540
+  border-color: var(--dark-goal-border);
+  background: var(--dark-surface-3)
 }
 
 html[data-theme="dark"] .goal.on {
-  color: #fff0c1;
-  border-color: #d3a33c;
-  background: #55431f
+  color: var(--dark-on-text);
+  border-color: var(--dark-goal-on-border);
+  background: var(--dark-on-bg)
 }
 
 html[data-theme="dark"] .goal.on::after {
-  color: #ffe29a
+  color: var(--dark-goal-on-after)
 }
 
 html[data-theme="dark"] .goal-group-select {
-  border-color: #8995a0;
-  background-color: #1b242c
+  border-color: var(--dark-select-border);
+  background-color: var(--dark-select-bg)
 }
 
 html[data-theme="dark"] .goal-group-select:checked {
-  border-color: #68c4b8;
-  background-color: #138b7c
+  border-color: var(--dark-select-checked-border);
+  background-color: var(--teal-green)
 }
 
 html[data-theme="dark"] .graph-focus-bar,
 html[data-theme="dark"] .focus-crumb-current,
 html[data-theme="dark"] .colh,
 html[data-theme="dark"] .elab {
-  color: #e6eceb
+  color: var(--dark-focus-text)
 }
 
 html[data-theme="dark"] .focus-crumb,
 html[data-theme="dark"] .credits-dialog a,
 html[data-theme="dark"] .item-guide-link {
-  color: #8de0d9
+  color: var(--dark-teal-text)
 }
 
 html[data-theme="dark"] .item-guide-link {
-  border-color: #607b84;
-  background: #293943
+  border-color: var(--dark-border-3);
+  background: var(--dark-guide-link-bg)
 }
 
 html[data-theme="dark"] .node {
   color: var(--ink);
-  border-color: #52616d;
-  background: #2b3540;
-  box-shadow: 0 3px 0 #10161c, inset 0 1px 0 rgba(255, 255, 255, .04)
+  border-color: var(--dark-border);
+  background: var(--dark-surface-3);
+  box-shadow: var(--shadow-raised-dark)
 }
 
 html[data-theme="dark"] .node.ok {
-  background: #20382c
+  background: var(--dark-node-ok)
 }
 
 html[data-theme="dark"] .node.craft-card {
-  background: #263842
+  background: var(--dark-node-craft)
 }
 
 html[data-theme="dark"] .recipe-plan-toggle {
-  color: #d5e4e6
+  color: var(--dark-toggle-text)
 }
 
 html[data-theme="dark"] .purchase-hint,
 html[data-theme="dark"] .need.todo,
 html[data-theme="dark"] .goal-crafting-time {
-  color: #f0c66c
+  color: var(--dark-heading)
 }
 
 html[data-theme="dark"] .empty-plan {
   color: var(--ink2);
-  border-color: #607b84;
-  background: #202d32
+  border-color: var(--dark-border-3);
+  background: var(--dark-empty-plan-bg)
 }
 
 html[data-theme="dark"] .empty-plan h2 {
-  color: #8de0d9
+  color: var(--dark-teal-text)
 }
 
 html[data-theme="dark"] input,
 html[data-theme="dark"] select {
   color: var(--ink);
-  border-color: #687782;
-  background: #171f27;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45)
+  border-color: var(--dark-input-border);
+  background: var(--dark-input-bg);
+  box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .45)
 }
 
 html[data-theme="dark"] .requirements-dialog pre {
-  border-color: #596875;
-  background: #141a20
+  border-color: var(--dark-border-2);
+  background: var(--dark-code-bg)
 }
 
 html[data-theme="dark"] .item-guide-details,
 html[data-theme="dark"] .item-guide-requirements,
 html[data-theme="dark"] .purchase-honey-option {
-  border-color: #4b5964
+  border-color: var(--dark-divider)
 }
 
 html[data-theme="dark"] .purchase-summary {
   color: var(--ink);
-  background: #303a43
+  background: var(--dark-summary-bg)
 }
 
 html[data-theme="dark"] .purchase-honey-warning {
-  color: #f3d992;
-  background: #463a21
+  color: var(--dark-warning-text);
+  background: var(--dark-warning-bg)
 }
 
 html[data-theme="dark"] .canister {
-  color: #352b1e;
-  background: #ffdf71
+  color: var(--ink);
+  background: var(--honey-gold)
 }
 
 html[data-theme="dark"] .canister .pct,
 html[data-theme="dark"] .canister .goal-crafting-time {
-  color: #6b3f00
+  color: var(--brown-deep)
 }
 
 html[data-theme="dark"] .row {
-  border-top-color: #465761
+  border-top-color: var(--dark-row-border)
 }
 
 html[data-theme="dark"] .bar {
-  background: #354752;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, .55)
+  background: var(--dark-bar-bg);
+  box-shadow: inset 0 1px 2px rgb(var(--black-rgb) / .55)
 }
 
 html[data-theme="dark"] .colh {
-  -webkit-text-stroke: .3px rgba(20, 25, 30, .9);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .98), 0 0 5px rgba(0, 0, 0, .88)
+  -webkit-text-stroke: .3px rgb(var(--colh-stroke-rgb) / .9);
+  text-shadow: 0 1px 2px rgb(var(--black-rgb) / .98), 0 0 5px rgb(var(--black-rgb) / .88)
 }
 
 html[data-theme="dark"] .edge {
-  stroke: #70b9c9
+  stroke: var(--dark-edge)
 }
 
 html[data-theme="dark"] .edge.hot {
-  stroke: #f1b94c
+  stroke: var(--dark-edge-hot)
 }
 
 html[data-theme="dark"] .elab {
-  fill: #f0eadc;
-  stroke: rgba(25, 31, 38, .96)
+  fill: var(--dark-ink);
+  stroke: rgb(var(--elab-stroke-rgb) / .96)
 }
 
 html[data-theme="dark"] .elabbg {
-  fill: #303a45;
-  stroke: #8a754f
+  fill: var(--dark-elabbg-fill);
+  stroke: var(--dark-elabbg-stroke)
 }
 
 html[data-theme="dark"] .tutorial-step-count {
-  color: #e2bd70
+  color: var(--dark-step-text)
 }

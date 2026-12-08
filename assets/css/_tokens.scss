@@ -122,6 +122,7 @@
   --shade-rgb: 25 36 39;            // #192427 (tutorial shade, alpha)
   --forest-rgb: 23 37 26;           // #17251a (tutorial card shadow, alpha)
   --pale-yellow-rgb: 255 248 168;   // #fff8a8 (tutorial target glow, alpha)
+  --black-rgb: 0 0 0;               // #000 (dark-theme shadows / text-shadows)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
@@ -129,15 +130,64 @@
   --honey-bright-rgb: 255 211 74;   // #ffd34a (edge hot glow, alpha)
   --amber-glow-rgb: 229 143 0;      // #e58f00 (focus-selected glow, alpha)
   --cyan-deep-rgb: 8 127 160;       // #087fa0 (logo inset shadow)
+  --dark-overlay-rgb: 12 17 23;     // #0c1117 (dark body overlay, alpha)
+  --colh-stroke-rgb: 20 25 30;      // #14191e (dark column text-stroke, alpha)
+  --elab-stroke-rgb: 25 31 38;      // #191f26 (dark edge-label stroke, alpha)
+  --graph-area-dark-rgb: 25 33 42;  // #19212a (dark graph area, alpha)
 
-  // Dark theme surfaces (overridden again under html[data-theme="dark"]).
-  --dark-bg: #111820;               // dark page background
+  // Dark theme surfaces, borders, text & accents (used only under
+  // html[data-theme="dark"]).
+  --dark-bg: #111820;               // dark page background / button shadow
   --dark-surface: #232c36;          // dark panel surface
   --dark-surface-2: #202832;        // dark overlay / toolbar surface
+  --dark-surface-3: #2b3540;        // dark raised chips / nodes / goals
+  --dark-node-ok: #20382c;          // dark done-node surface
+  --dark-node-craft: #263842;       // dark craft-card surface
+  --dark-guide-link-bg: #293943;    // dark guide-link surface
+  --dark-empty-plan-bg: #202d32;    // dark empty-plan surface
+  --dark-select-bg: #1b242c;        // dark select background
+  --dark-input-bg: #171f27;         // dark input / select field
+  --dark-code-bg: #141a20;          // dark code block (requirements)
+  --dark-summary-bg: #303a43;       // dark purchase summary
+  --dark-elabbg-fill: #303a45;      // dark graph edge-label bg
+  --dark-btn-bg: #303d48;           // dark secondary button surface
+  --dark-bar-bg: #354752;           // dark progress-bar track
+  --dark-warning-bg: #463a21;       // dark honey-warning bg
+  --dark-save-bg: #40351f;          // dark save-indicator bg
+  --dark-save-enabled-bg: #20372a;  // dark save-enabled bg
+  --dark-on-bg: #55431f;            // dark selected/active toggle bg
   --dark-border: #52616d;           // dark border
+  --dark-border-2: #596875;         // dark chip / code-block border
+  --dark-border-3: #607b84;         // dark guide-link / empty-plan border
+  --dark-btn-border: #60737f;       // dark secondary button border
+  --dark-goal-border: #526572;      // dark goal / purchase-choice border
+  --dark-divider: #4b5964;          // dark list divider
+  --dark-row-border: #465761;       // dark row divider
+  --dark-input-border: #687782;     // dark input / select border
+  --dark-select-border: #8995a0;    // dark select border (unchecked)
+  --dark-save-border: #8e7444;      // dark save-indicator border
+  --dark-save-enabled-border: #527d5b; // dark save-enabled border
+  --dark-on-border: #c39a43;        // dark selected toggle border
+  --dark-goal-on-border: #d3a33c;   // dark selected goal border
+  --dark-select-checked-border: #68c4b8; // dark checked select border
+  --dark-elabbg-stroke: #8a754f;    // dark edge-label bg stroke
   --dark-shadow: #10161c;           // dark hard shadow
   --dark-ink: #f0eadc;              // dark primary text
   --dark-ink2: #c1b9aa;             // dark muted text
+  --dark-btn-text: #e0e9eb;         // dark secondary button text
+  --dark-legend-text: #e2e8e9;      // dark graph legend text
+  --dark-focus-text: #e6eceb;       // dark focus-bar / column text
+  --dark-toggle-text: #d5e4e6;      // dark recipe-toggle text
+  --dark-on-text: #fff0c1;          // dark selected/active toggle text
+  --dark-gold-text: #f2d394;        // dark gold text (legend arrow, save)
+  --dark-heading: #f0c66c;          // dark headings / todo
+  --dark-goal-on-after: #ffe29a;    // dark selected-goal caret
+  --dark-warning-text: #f3d992;     // dark honey-warning text
+  --dark-save-enabled-text: #a9e3b2; // dark save-enabled text
+  --dark-teal-text: #8de0d9;        // dark teal link / accent text
+  --dark-step-text: #e2bd70;        // dark tutorial step text
+  --dark-edge: #70b9c9;             // dark graph edge stroke
+  --dark-edge-hot: #f1b94c;         // dark highlighted edge stroke
 
   // --------------------------------------------------------------------------
   // Spacing
@@ -165,7 +215,7 @@
   // --------------------------------------------------------------------------
   --outline-width: 1px;
   --shadow-raised: 0 3px 0 var(--wood-shadow), inset 0 1px 0 var(--white);
-  --shadow-raised-dark: 0 3px 0 var(--dark-shadow), inset 0 1px 0 rgba(255, 255, 255, .04);
+  --shadow-raised-dark: 0 3px 0 var(--dark-shadow), inset 0 1px 0 rgb(var(--white-rgb) / .04);
 
   // --------------------------------------------------------------------------
   // Layout
