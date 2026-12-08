@@ -43,7 +43,9 @@
   --honey-pale: #fff1a7;            // pale honey wash
   --honey-light: #fff2a8;           // lightest honey (progress gradient top)
   --honey-soft: #ffdc61;            // soft honey (brand gradient)
+  --honey-soft-alt: #ffdc65;        // near --honey-soft (segmented control "on")
   --honey-warm: #ffd03e;            // warm honey (brand gradient end)
+  --honey-glow: #ffe28a;            // soft gold (selected goal bg)
   --gold: #c18a2e;                  // metallic gold (brand border)
   --amber: #b36b00;                 // amber/orange heading text
   --butter: #fff3a8;                // bright pale yellow (notice banner)
@@ -59,11 +61,19 @@
   --frost-deep: #d1ebf3;            // icy blue (button gradient end)
   --cyan-pale: #ddfaff;             // pale cyan (logo gradient)
   --cyan-bright: #6bd3e8;           // bright cyan (logo gradient edge)
+  --cyan-wash: #e8f7f9;             // pale cyan wash (secondary button/surface bg)
+  --cyan-mist: #eaf8fa;             // pale cyan (goal bg; near --cyan-wash)
+  --cyan-muted: #91c8d0;            // muted cyan (secondary button border)
+  --cyan-soft: #9bcbd2;             // soft cyan (goal border; near --cyan-muted)
   --teal-deep: #08776e;             // deep teal (step numbers, select border)
   --teal-mid: #168d98;              // mid teal (resizer hover, links, focus)
   --teal-bright: #21a9ae;           // bright teal (resizer handle)
   --teal-green: #138b7c;            // teal-green (checked select, gradient)
   --teal-muted: #6aa9b2;            // muted teal (secondary button border)
+  --btn-teal-top: #45c8c1;          // primary button gradient, top
+  --btn-teal-bottom: #19a9a7;       // primary button gradient, bottom
+  --btn-teal-border: #117982;       // primary button border
+  --btn-teal-shadow: #12646a;       // primary button shadow / text-shadow
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
   --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
