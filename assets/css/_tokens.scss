@@ -79,10 +79,21 @@
   --teal-bright: #21a9ae;           // bright teal (resizer handle)
   --teal-green: #138b7c;            // teal-green (checked select, gradient)
   --teal-muted: #6aa9b2;            // muted teal (secondary button border)
+  --teal-dark: #075c61;             // very dark teal (hover/active text)
+  --teal-heading: #24686a;          // dark teal (empty-plan heading)
+  --teal-slate: #37565b;            // dark gray-teal (recipe toggle text)
+  --teal-fog: #9eb4b6;              // muted gray-teal (recipe toggle border)
+  --teal-mist: #9abfc2;             // muted teal (empty-plan border)
+  --mint-pale: #e5f7f5;             // pale mint (recipe toggle hover bg)
+  --mint-wash: #f5fcf9;             // pale mint (empty-plan bg)
   --btn-teal-top: #45c8c1;          // primary button gradient, top
   --btn-teal-bottom: #19a9a7;       // primary button gradient, bottom
   --btn-teal-border: #117982;       // primary button border
   --btn-teal-shadow: #12646a;       // primary button shadow / text-shadow
+  --btn-mint-top: #71dfc7;          // info button gradient, top
+  --btn-mint-mid: #2dbba9;          // info button gradient, middle
+  --btn-mint-border: #14646a;       // info button border
+  --btn-mint-shadow: #0b5659;       // info button shadow
   --edge-teal: #2a7f8f;             // graph edge stroke
   --edge-hot: #ce790e;              // highlighted graph edge stroke
 

@@ -1224,11 +1224,11 @@ svg.edges {
   height: 1.8rem;
   padding: 3px;
   border-color: var(--honey2);
-  color: #4a2c00;
-  background: linear-gradient(180deg, #fff1a7 0%, #ffd34a 100%);
+  color: var(--brown-ink);
+  background: linear-gradient(180deg, var(--honey-pale) 0%, var(--honey-bright) 100%);
   font-size: .7rem;
   line-height: 1;
-  text-shadow: 0 1px 0 #fff8
+  text-shadow: 0 1px 0 rgb(var(--white-rgb) / .5333)
 }
 
 .buy-item svg,
@@ -1252,23 +1252,23 @@ svg.edges {
   height: 27px;
   margin: 0;
   padding: 3px;
-  border: 1px solid #9eb4b6;
-  border-radius: 7px;
-  color: #37565b;
-  background: #fffef5;
+  border: 1px solid var(--teal-fog);
+  border-radius: var(--radius-md);
+  color: var(--teal-slate);
+  background: var(--panel-top);
   cursor: pointer
 }
 
 .recipe-plan-toggle:hover,
 .recipe-plan-toggle:focus-visible {
   border-color: var(--aqua);
-  color: #075c61;
-  background: #e5f7f5
+  color: var(--teal-dark);
+  background: var(--mint-pale)
 }
 
 .purchase-hint {
   margin-top: -1px;
-  color: #795126;
+  color: var(--wood-shadow);
   font-size: .62rem;
   line-height: 1.2
 }
@@ -1280,16 +1280,16 @@ svg.edges {
   width: min(520px, calc(100% - 32px));
   margin: clamp(24px, 8vh, 80px) auto;
   padding: 24px;
-  border: 1px dashed #9abfc2;
-  border-radius: 14px;
+  border: 1px dashed var(--teal-mist);
+  border-radius: var(--radius-2xl);
   color: var(--ink2);
-  background: #f5fcf9;
+  background: var(--mint-wash);
   text-align: center
 }
 
 .empty-plan h2 {
   margin-bottom: 8px;
-  color: #24686a;
+  color: var(--teal-heading);
   font-size: 1.35rem
 }
 
@@ -1350,11 +1350,11 @@ svg.edges {
   width: 25px;
   height: 25px;
   padding: 0;
-  border: 2px solid #14646a;
-  border-radius: 50%;
-  color: #fff;
-  background: linear-gradient(180deg, #71dfc7 0%, #2dbba9 52%, #138b7c 100%);
-  box-shadow: 0 2px 0 #0b5659, inset 0 1px 0 #fffb;
+  border: 2px solid var(--btn-mint-border);
+  border-radius: var(--radius-round);
+  color: var(--white);
+  background: linear-gradient(180deg, var(--btn-mint-top) 0%, var(--btn-mint-mid) 52%, var(--teal-green) 100%);
+  box-shadow: 0 2px 0 var(--btn-mint-shadow), inset 0 1px 0 rgb(var(--white-rgb) / .7333);
   font-size: .86rem;
   font-weight: 700;
   line-height: 1;
@@ -1397,10 +1397,10 @@ svg.edges {
 input {
   font: inherit;
   color: var(--ink);
-  background: #fff;
-  border: 1px solid #a68b4c;
+  background: var(--white);
+  border: 1px solid var(--tan-deep);
   border-radius: 6px;
-  box-shadow: inset 0 1px 2px #352b1e18
+  box-shadow: inset 0 1px 2px rgb(var(--ink-rgb) / .0941)
 }
 
 .own input {
