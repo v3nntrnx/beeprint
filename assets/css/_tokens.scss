@@ -33,6 +33,7 @@
   --panel-top: #fffef5;             // raised panel gradient, top stop
   --panel-bottom: #fff9e3;          // raised panel gradient, bottom stop
   --white: #fff;                    // pure white (highlights, text on dark)
+  --black: #000;                    // pure black (tutorial mask stop)
   --brown-deep: #6b3f00;            // dark brown text on honey
   --brown-ink: #4a2c00;             // near-black brown
   --tan: #d5bd85;                   // muted tan line / divider
@@ -118,6 +119,9 @@
   --wood-border-rgb: 147 97 43;     // #93612b (focus-bar divider, alpha)
   --brown-warm-rgb: 104 66 23;      // #684217 (progress bar inset shadow, alpha)
   --backdrop-rgb: 38 48 48;         // #263030 (dialog backdrop, alpha)
+  --shade-rgb: 25 36 39;            // #192427 (tutorial shade, alpha)
+  --forest-rgb: 23 37 26;           // #17251a (tutorial card shadow, alpha)
+  --pale-yellow-rgb: 255 248 168;   // #fff8a8 (tutorial target glow, alpha)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)

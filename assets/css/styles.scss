@@ -2157,9 +2157,9 @@ input {
 .tutorial-shade {
   position: absolute;
   inset: 0;
-  background: rgba(25, 36, 39, .58);
-  -webkit-mask-image: radial-gradient(ellipse var(--spot-width, 0px) var(--spot-height, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), transparent 94%, #000 100%);
-  mask-image: radial-gradient(ellipse var(--spot-width, 0px) var(--spot-height, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), transparent 94%, #000 100%);
+  background: rgb(var(--shade-rgb) / .58);
+  -webkit-mask-image: radial-gradient(ellipse var(--spot-width, 0px) var(--spot-height, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), transparent 94%, var(--black) 100%);
+  mask-image: radial-gradient(ellipse var(--spot-width, 0px) var(--spot-height, 0px) at var(--spot-x, 50%) var(--spot-y, 50%), transparent 94%, var(--black) 100%);
   pointer-events: auto
 }
 
@@ -2169,24 +2169,24 @@ input {
   max-height: calc(100vh - 32px);
   overflow: auto;
   padding: 18px;
-  border: 2px solid #93612b;
-  border-radius: 14px;
+  border: 2px solid var(--wood-border);
+  border-radius: var(--radius-2xl);
   color: var(--ink);
-  background: #fffdf4;
-  box-shadow: 0 8px 28px #17251a55, 0 3px 0 #795126;
+  background: rgb(var(--warm-white-rgb));
+  box-shadow: 0 8px 28px rgb(var(--forest-rgb) / .3333), 0 3px 0 var(--wood-shadow);
   pointer-events: auto
 }
 
 .tutorial-step-count {
   margin-bottom: 5px;
-  color: #795126;
+  color: var(--wood-shadow);
   font-size: .78rem;
   font-weight: 700
 }
 
 .tutorial-card h2 {
   margin-bottom: 7px;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: 1.35rem
 }
 
@@ -2212,9 +2212,9 @@ input {
 }
 
 .tutorial-target {
-  outline: 3px solid #ffd23d !important;
+  outline: 3px solid var(--honey) !important;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px rgba(255, 210, 61, .26), 0 0 24px 8px rgba(255, 248, 168, .78) !important
+  box-shadow: 0 0 0 6px rgb(var(--honey-rgb) / .26), 0 0 24px 8px rgb(var(--pale-yellow-rgb) / .78) !important
 }
 
 @media(max-width:900px) {
