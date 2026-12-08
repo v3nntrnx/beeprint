@@ -34,7 +34,7 @@
 
 @mixin raised-panel($background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%)) {
   background: $background;
-  border: 1px solid var(--wood-border);
+  border: var(--outline-width) solid var(--wood-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-raised);
 }
@@ -133,7 +133,7 @@ h2 {
 
 .scroller {
   background: rgb(var(--warm-white-rgb));
-  border: 1px solid var(--wood-border);
+  border: var(--outline-width) solid var(--wood-border);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-raised)
 }
@@ -1679,12 +1679,12 @@ input {
 
 .craft-dialog {
   width: min(360px, calc(100vw - 32px));
-  border: 1px solid var(--wood-border);
+  border: var(--outline-width) solid var(--wood-border);
   border-radius: var(--radius-2xl);
   padding: 16px;
   color: var(--ink);
   background: rgb(var(--warm-white-rgb));
-  box-shadow: 0 8px 28px rgb(var(--ink-rgb) / .2), 0 3px 0 var(--wood-shadow)
+  box-shadow: var(--shadow-raised)
 }
 
 .craft-dialog::backdrop {
@@ -2169,11 +2169,11 @@ input {
   max-height: calc(100vh - 32px);
   overflow: auto;
   padding: 18px;
-  border: 2px solid var(--wood-border);
+  border: var(--outline-width) solid var(--wood-border);
   border-radius: var(--radius-2xl);
   color: var(--ink);
   background: rgb(var(--warm-white-rgb));
-  box-shadow: 0 8px 28px rgb(var(--forest-rgb) / .3333), 0 3px 0 var(--wood-shadow);
+  box-shadow: var(--shadow-raised);
   pointer-events: auto
 }
 
