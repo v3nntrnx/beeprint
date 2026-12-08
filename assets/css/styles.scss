@@ -92,7 +92,7 @@ body {
 body {
   min-height: 100vh;
   color: var(--ink);
-  font-family: Fredoka, "Trebuchet MS", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg);
   background-image: url("../img/background.webp");
   background-position: center top;
@@ -114,7 +114,12 @@ body {
 h1,
 h2,
 .pct {
-  font-family: "Lilita One", "Trebuchet MS", sans-serif;
+  font-family: Fredoka, ui-rounded, system-ui, sans-serif;
+  font-weight: 600
+}
+
+h1 {
+  font-family: "Lilita One", ui-rounded, system-ui, sans-serif;
   font-weight: 400
 }
 
@@ -595,9 +600,9 @@ body.graph-panning {
   color: var(--brown-deep);
   background: none;
   box-shadow: none;
-  font-family: "Lilita One", "Trebuchet MS", sans-serif;
+  font-family: Fredoka, ui-rounded, system-ui, sans-serif;
   font-size: .88rem;
-  font-weight: 400;
+  font-weight: 600;
   text-align: left;
   text-shadow: none
 }
@@ -637,12 +642,13 @@ body.graph-panning {
 .goal-group-label {
   padding: 3px 0;
   color: var(--brown-deep);
-  font-family: "Lilita One", "Trebuchet MS", sans-serif;
-  font-size: .88rem
+  font-family: Fredoka, ui-rounded, system-ui, sans-serif;
+  font-size: .88rem;
+  font-weight: 600
 }
 
 .goal-group-chevron {
-  font-family: Fredoka, "Trebuchet MS", sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1rem;
   font-weight: 700
 }
