@@ -42,21 +42,33 @@
   --honey-mid: #f2a51c;             // mid honey (gradient stop)
   --honey-pale: #fff1a7;            // pale honey wash
   --honey-light: #fff2a8;           // lightest honey (progress gradient top)
+  --honey-soft: #ffdc61;            // soft honey (brand gradient)
+  --honey-warm: #ffd03e;            // warm honey (brand gradient end)
+  --gold: #c18a2e;                  // metallic gold (brand border)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
   --forest: #17251a;                // dark green-black text (graph legend/pan)
   --brown-mid: #52300d;             // mid brown (legend arrow)
+  --brown-title: #5a3500;           // dark brown heading text
+  --brown-sub: #7a4b00;             // brown sub-heading text
   --sky-mid: #8fcde0;               // mid sky (progress track border)
   --sky-pale: #d3eef6;              // pale sky wash (progress track fill)
+  --frost: #effaff;                 // icy white-blue (button gradient)
+  --frost-deep: #d1ebf3;            // icy blue (button gradient end)
+  --cyan-pale: #ddfaff;             // pale cyan (logo gradient)
+  --cyan-bright: #6bd3e8;           // bright cyan (logo gradient edge)
   --teal-deep: #08776e;             // deep teal (step numbers, select border)
   --teal-mid: #168d98;              // mid teal (resizer hover, links, focus)
   --teal-bright: #21a9ae;           // bright teal (resizer handle)
+  --teal-muted: #6aa9b2;            // muted teal (secondary button border)
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
   --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
+  --honey-rgb: 255 210 61;          // #ffd23d (honey glows / tints)
+  --cyan-deep-rgb: 8 127 160;       // #087fa0 (logo inset shadow)
 
   // Dark theme surfaces (overridden again under html[data-theme="dark"]).
   --dark-bg: #111820;               // dark page background
