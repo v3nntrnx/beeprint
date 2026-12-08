@@ -46,13 +46,16 @@
   --honey-soft-alt: #ffdc65;        // near --honey-soft (segmented control "on")
   --honey-warm: #ffd03e;            // warm honey (brand gradient end)
   --honey-glow: #ffe28a;            // soft gold (selected goal bg)
+  --honey-wash: #fff6c9;            // pale honey wash (edge label bg)
   --gold: #c18a2e;                  // metallic gold (brand border)
+  --gold-deep: #9b791c;             // dark gold/olive (edge label stroke)
   --amber: #b36b00;                 // amber/orange heading text
   --amber-deep: #844a08;            // dark amber (save indicator text)
   --honey-cream: #fff1d2;           // warm cream (save indicator bg)
   --green-deep: #23643d;            // dark green (save-enabled text)
   --green-soft: #a6caa7;            // soft green (save-enabled border)
   --green-pale: #edf7ed;            // pale green (save-enabled bg)
+  --green-wash: #f0faec;            // pale green (done node bg; near --green-pale)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
   --cream-white: #fffdf5;           // warm-white surface (near --warm-white-rgb)
@@ -67,6 +70,7 @@
   --cyan-pale: #ddfaff;             // pale cyan (logo gradient)
   --cyan-bright: #6bd3e8;           // bright cyan (logo gradient edge)
   --cyan-wash: #e8f7f9;             // pale cyan wash (secondary button/surface bg)
+  --cyan-wash-2: #f3fbfc;           // pale cyan (craft card bg; near --cyan-wash)
   --cyan-mist: #eaf8fa;             // pale cyan (goal bg; near --cyan-wash)
   --cyan-muted: #91c8d0;            // muted cyan (secondary button border)
   --cyan-soft: #9bcbd2;             // soft cyan (goal border; near --cyan-muted)
@@ -79,6 +83,8 @@
   --btn-teal-bottom: #19a9a7;       // primary button gradient, bottom
   --btn-teal-border: #117982;       // primary button border
   --btn-teal-shadow: #12646a;       // primary button shadow / text-shadow
+  --edge-teal: #2a7f8f;             // graph edge stroke
+  --edge-hot: #ce790e;              // highlighted graph edge stroke
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
   --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
@@ -87,6 +93,8 @@
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
   --honey-rgb: 255 210 61;          // #ffd23d (honey glows / tints)
+  --honey-bright-rgb: 255 211 74;   // #ffd34a (edge hot glow, alpha)
+  --amber-glow-rgb: 229 143 0;      // #e58f00 (focus-selected glow, alpha)
   --cyan-deep-rgb: 8 127 160;       // #087fa0 (logo inset shadow)
 
   // Dark theme surfaces (overridden again under html[data-theme="dark"]).
