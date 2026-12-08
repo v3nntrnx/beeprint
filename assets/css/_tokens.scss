@@ -40,6 +40,7 @@
   --tan-deep: #a68b4c;              // deeper tan
   --honey-bright: #ffd34a;          // bright honey highlight
   --honey-mid: #f2a51c;             // mid honey (gradient stop)
+  --honey-mid-alt: #efa719;         // near --honey-mid (craft button gradient bottom)
   --honey-pale: #fff1a7;            // pale honey wash
   --honey-light: #fff2a8;           // lightest honey (progress gradient top)
   --honey-soft: #ffdc61;            // soft honey (brand gradient)
@@ -50,12 +51,18 @@
   --gold: #c18a2e;                  // metallic gold (brand border)
   --gold-deep: #9b791c;             // dark gold/olive (edge label stroke)
   --amber: #b36b00;                 // amber/orange heading text
+  --amber-mid: #9a5b00;             // medium amber (todo / missing)
   --amber-deep: #844a08;            // dark amber (save indicator text)
   --honey-cream: #fff1d2;           // warm cream (save indicator bg)
   --green-deep: #23643d;            // dark green (save-enabled text)
   --green-soft: #a6caa7;            // soft green (save-enabled border)
   --green-pale: #edf7ed;            // pale green (save-enabled bg)
   --green-wash: #f0faec;            // pale green (done node bg; near --green-pale)
+  --green-light: #c7f5a2;           // light green (done bar gradient top)
+  --green-mid: #70d25a;             // mid green (done bar gradient)
+  --green-strong: #399d42;          // strong green (done bar gradient bottom)
+  --code-fg: #f4f1e8;               // warm light text (code block)
+  --code-bg: #29261f;               // dark warm background (code block)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
   --cream-white: #fffdf5;           // warm-white surface (near --warm-white-rgb)
@@ -100,6 +107,7 @@
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
   --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
   --wood-border-rgb: 147 97 43;     // #93612b (focus-bar divider, alpha)
+  --brown-warm-rgb: 104 66 23;      // #684217 (progress bar inset shadow, alpha)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
