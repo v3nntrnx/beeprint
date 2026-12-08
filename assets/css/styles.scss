@@ -1679,16 +1679,16 @@ input {
 
 .craft-dialog {
   width: min(360px, calc(100vw - 32px));
-  border: 1px solid #93612b;
-  border-radius: 14px;
+  border: 1px solid var(--wood-border);
+  border-radius: var(--radius-2xl);
   padding: 16px;
   color: var(--ink);
-  background: #fffdf4;
-  box-shadow: 0 8px 28px #352b1e33, 0 3px 0 #795126
+  background: rgb(var(--warm-white-rgb));
+  box-shadow: 0 8px 28px rgb(var(--ink-rgb) / .2), 0 3px 0 var(--wood-shadow)
 }
 
 .craft-dialog::backdrop {
-  background: rgba(38, 48, 48, .48)
+  background: rgb(var(--backdrop-rgb) / .48)
 }
 
 .craft-dialog-head {
@@ -1712,7 +1712,7 @@ input {
 
 .craft-dialog-head h2 {
   font-size: 1.25rem;
-  color: #6b3f00
+  color: var(--brown-deep)
 }
 
 .craft-dialog label {
@@ -1780,10 +1780,10 @@ input {
 }
 
 .craft-dialog .craft {
-  color: #4a2c00;
+  color: var(--brown-ink);
   border-color: var(--honey2);
-  text-shadow: 0 1px 0 #fff8;
-  background: linear-gradient(180deg, #ffe68a 0%, #ffd044 100%)
+  text-shadow: 0 1px 0 rgb(var(--white-rgb) / .5333);
+  background: linear-gradient(180deg, var(--honey-glow-alt) 0%, var(--honey-warm-alt) 100%)
 }
 
 .purchase-dialog-icon {
@@ -1828,7 +1828,7 @@ input {
 .purchase-summary {
   padding: 10px;
   border-radius: 8px;
-  background: #f6f0dc;
+  background: var(--tan-wash);
   font-size: .9rem;
   line-height: 1.5;
   font-weight: 600
@@ -1837,12 +1837,12 @@ input {
 .purchase-honey-option {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid #e8d8b8
+  border-top: 1px solid var(--tan-soft)
 }
 
 .purchase-honey-option h3 {
   margin: 0 0 8px;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-size: 1rem
 }
 
@@ -1852,9 +1852,9 @@ input {
   gap: 8px;
   margin: 7px 0 0;
   padding: 7px 9px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 8px;
-  background: #fffdf5;
+  background: var(--cream-white);
   font-size: .82rem
 }
 
@@ -1868,8 +1868,8 @@ input {
   margin: 8px 0 0;
   padding: 8px;
   border-radius: 8px;
-  color: #78520c;
-  background: #fff3ce;
+  color: var(--brown-amber);
+  background: var(--honey-cream-alt);
   font-size: .76rem;
   line-height: 1.4
 }
@@ -1878,15 +1878,15 @@ input {
   position: relative;
   border-left-color: var(--honey2);
   padding: 10px 38px 10px 10px;
-  background: #ffdf71
+  background: var(--honey-gold)
 }
 
 .canister .pct {
   font-size: 2rem;
-  color: #6b3f00;
+  color: var(--brown-deep);
   line-height: 1.1;
   margin: 4px 0 1px;
-  text-shadow: 1px 1px 0 #fff9
+  text-shadow: 1px 1px 0 rgb(var(--white-rgb) / .6)
 }
 
 .goal-info {
