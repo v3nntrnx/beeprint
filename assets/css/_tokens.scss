@@ -48,6 +48,11 @@
   --honey-glow: #ffe28a;            // soft gold (selected goal bg)
   --gold: #c18a2e;                  // metallic gold (brand border)
   --amber: #b36b00;                 // amber/orange heading text
+  --amber-deep: #844a08;            // dark amber (save indicator text)
+  --honey-cream: #fff1d2;           // warm cream (save indicator bg)
+  --green-deep: #23643d;            // dark green (save-enabled text)
+  --green-soft: #a6caa7;            // soft green (save-enabled border)
+  --green-pale: #edf7ed;            // pale green (save-enabled bg)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
   --cream-white: #fffdf5;           // warm-white surface (near --warm-white-rgb)
@@ -77,6 +82,7 @@
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
   --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
+  --wood-border-rgb: 147 97 43;     // #93612b (focus-bar divider, alpha)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
   --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)

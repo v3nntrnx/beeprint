@@ -860,9 +860,9 @@ select:focus-visible {
   align-items: baseline;
   gap: 10px;
   padding: 10px 14px;
-  border-top: 1px solid rgba(147, 97, 43, .35);
-  color: #17251a;
-  background: #fffdf4;
+  border-top: 1px solid rgb(var(--wood-border-rgb) / .35);
+  color: var(--forest);
+  background: rgb(var(--warm-white-rgb));
   font-size: .82rem;
   font-weight: 700;
   line-height: 1.4;
@@ -875,13 +875,13 @@ select:focus-visible {
 
 .graph-focus-bar strong {
   flex: none;
-  color: #795126
+  color: var(--wood-shadow)
 }
 
 .focus-crumb,
 .focus-crumb-current {
   flex: none;
-  color: #17251a;
+  color: var(--forest);
   font: inherit
 }
 
@@ -889,14 +889,14 @@ select:focus-visible {
   padding: 0;
   border: 0;
   background: none;
-  color: #168d98;
+  color: var(--teal-mid);
   text-decoration: underline;
   text-underline-offset: 2px;
   cursor: pointer
 }
 
 .focus-crumb:hover {
-  color: #795126
+  color: var(--wood-shadow)
 }
 
 .focus-crumb-current {
@@ -905,7 +905,7 @@ select:focus-visible {
 
 .focus-crumb-arrow {
   flex: none;
-  color: #795126
+  color: var(--wood-shadow)
 }
 
 .focus-exit-hint {
@@ -954,7 +954,7 @@ select:focus-visible {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 7px 9px;
-  background: #fff9e6
+  background: var(--cream)
 }
 
 .graph-toolbar {
@@ -980,19 +980,19 @@ select:focus-visible {
 .save-indicator {
   flex: none;
   padding: 4px 8px;
-  border: 1px solid #d5bd85;
-  border-radius: 999px;
-  color: #844a08;
-  background: #fff1d2;
+  border: 1px solid var(--tan);
+  border-radius: var(--radius-pill);
+  color: var(--amber-deep);
+  background: var(--honey-cream);
   font-size: .72rem;
   font-weight: 700;
   white-space: nowrap
 }
 
 .save-indicator.saving-enabled {
-  border-color: #a6caa7;
-  color: #23643d;
-  background: #edf7ed
+  border-color: var(--green-soft);
+  color: var(--green-deep);
+  background: var(--green-pale)
 }
 
 .graph-toolbar .ctl {
@@ -1000,10 +1000,10 @@ select:focus-visible {
   gap: 5px;
   margin: 0;
   padding: 4px 6px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 8px;
   font-size: .75rem;
-  background: #fffdf5
+  background: var(--cream-white)
 }
 
 .graph-toolbar .seg {
@@ -1020,8 +1020,8 @@ select:focus-visible {
   flex: none;
   padding: 6px 10px;
   color: var(--ink2);
-  background: #e8f7f9;
-  border-color: #91c8d0;
+  background: var(--cyan-wash);
+  border-color: var(--cyan-muted);
   text-shadow: none;
   white-space: nowrap
 }
@@ -1029,10 +1029,10 @@ select:focus-visible {
 .graph-craft-time {
   flex: none;
   padding: 6px 10px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 8px;
-  color: #6b3f00;
-  background: #fffdf5;
+  color: var(--brown-deep);
+  background: var(--cream-white);
   font-size: .82rem;
   font-weight: 700;
   white-space: nowrap
@@ -1050,9 +1050,9 @@ select:focus-visible {
   align-items: center;
   gap: 4px;
   padding: 3px 5px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 8px;
-  background: #fffdf5;
+  background: var(--cream-white);
   color: var(--ink2);
   font-size: .75rem;
 
@@ -1060,8 +1060,8 @@ select:focus-visible {
     min-width: 24px;
     padding: 1px 4px;
     color: var(--ink2);
-    background: #e8f7f9;
-    border-color: #91c8d0;
+    background: var(--cyan-wash);
+    border-color: var(--cyan-muted);
     text-shadow: none
   }
 
@@ -1088,12 +1088,12 @@ select:focus-visible {
 }
 
 .colh {
-  color: #17251a;
+  color: var(--forest);
   font-weight: 900;
   font-size: .85rem;
   text-align: center;
-  -webkit-text-stroke: .3px rgba(255, 255, 255, .9);
-  text-shadow: 0 1px 2px rgba(255, 255, 255, .98), 0 0 5px rgba(255, 255, 255, .88)
+  -webkit-text-stroke: .3px rgb(var(--white-rgb) / .9);
+  text-shadow: 0 1px 2px rgb(var(--white-rgb) / .98), 0 0 5px rgb(var(--white-rgb) / .88)
 }
 
 svg.edges {
