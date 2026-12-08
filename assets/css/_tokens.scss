@@ -41,9 +41,22 @@
   --honey-bright: #ffd34a;          // bright honey highlight
   --honey-mid: #f2a51c;             // mid honey (gradient stop)
   --honey-pale: #fff1a7;            // pale honey wash
+  --honey-light: #fff2a8;           // lightest honey (progress gradient top)
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
-  --brown-rgb: 135 82 27;           // #87521b as channels (scrollbar, borders)
+  --forest: #17251a;                // dark green-black text (graph legend/pan)
+  --brown-mid: #52300d;             // mid brown (legend arrow)
+  --sky-mid: #8fcde0;               // mid sky (progress track border)
+  --sky-pale: #d3eef6;              // pale sky wash (progress track fill)
+  --teal-deep: #08776e;             // deep teal (step numbers, select border)
+  --teal-mid: #168d98;              // mid teal (resizer hover, links, focus)
+  --teal-bright: #21a9ae;           // bright teal (resizer handle)
+
+  // Channel triplets for rgba() usage (single source; alpha supplied at use).
+  --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
+  --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
+  --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
+  --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
 
   // Dark theme surfaces (overridden again under html[data-theme="dark"]).
   --dark-bg: #111820;               // dark page background

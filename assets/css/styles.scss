@@ -132,14 +132,14 @@ h2 {
 }
 
 .scroller {
-  background: #fffdf4;
-  border: 1px solid #93612b;
-  border-radius: 12px;
-  box-shadow: 0 3px 0 #795126, inset 0 1px 0 #fff
+  background: rgb(var(--warm-white-rgb));
+  border: 1px solid var(--wood-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-raised)
 }
 
 .graph-area {
-  background: rgba(255, 253, 244, .62)
+  background: rgb(var(--warm-white-rgb) / .62)
 }
 
 .graph-legend {
@@ -148,10 +148,10 @@ h2 {
   align-items: center;
   gap: 7px 14px;
   margin: 0 2px 10px;
-  color: #17251a;
+  color: var(--forest);
   font-size: .75rem;
   font-weight: 700;
-  text-shadow: 0 1px 2px rgba(255, 255, 255, .98), 0 0 5px rgba(255, 255, 255, .88)
+  text-shadow: 0 1px 2px rgb(var(--white-rgb) / .98), 0 0 5px rgb(var(--white-rgb) / .88)
 }
 
 .legend-entry {
@@ -163,9 +163,9 @@ h2 {
 
 .legend-count {
   padding: 1px 5px;
-  border: 1px solid #a68b4c;
+  border: 1px solid var(--tan-deep);
   border-radius: 4px;
-  background: #fff;
+  background: var(--white);
   color: var(--ink);
   font-weight: 700
 }
@@ -174,11 +174,11 @@ h2 {
   display: inline-flex;
   gap: 2px;
   font-weight: 800;
-  color: #08776e
+  color: var(--teal-deep)
 }
 
 .legend-arrow {
-  color: #52300d;
+  color: var(--brown-mid);
   font-weight: 900
 }
 
@@ -186,9 +186,9 @@ h2 {
   display: inline-block;
   width: 28px;
   height: 7px;
-  border: 1px solid #8fcde0;
-  border-radius: 3px;
-  background: #d3eef6;
+  border: 1px solid var(--sky-mid);
+  border-radius: var(--radius-xs);
+  background: var(--sky-pale);
   overflow: hidden
 }
 
@@ -196,7 +196,7 @@ h2 {
   display: block;
   width: 60%;
   height: 100%;
-  background: linear-gradient(180deg, #fff2a8 0%, #ffd34a 45%, #f2a51c 100%)
+  background: linear-gradient(180deg, var(--honey-light) 0%, var(--honey-bright) 45%, var(--honey-mid) 100%)
 }
 
 .legend-blender img {
@@ -248,18 +248,18 @@ h2 {
   content: "";
   width: 16px;
   height: 160px;
-  border: 1px solid #fff;
+  border: 1px solid var(--white);
   border-radius: 9px;
-  background: repeating-linear-gradient(to bottom, #fff 0 2px, transparent 2px 6px) center/4px 26px no-repeat, #21a9ae;
-  box-shadow: 0 2px 5px #352b1e44;
+  background: repeating-linear-gradient(to bottom, var(--white) 0 2px, transparent 2px 6px) center/4px 26px no-repeat, var(--teal-bright);
+  box-shadow: 0 2px 5px rgb(var(--ink-rgb) / .2667);
   transition: height .15s, background-color .15s, box-shadow .15s
 }
 
 .sidebar-resizer:hover::before,
 .sidebar-resizer:focus-visible::before {
   height: 184px;
-  background-color: #168d98;
-  box-shadow: 0 0 0 2px #fff, 0 2px 7px #352b1e55
+  background-color: var(--teal-mid);
+  box-shadow: 0 0 0 2px var(--white), 0 2px 7px rgb(var(--ink-rgb) / .3333)
 }
 
 body.sidebar-resizing {
