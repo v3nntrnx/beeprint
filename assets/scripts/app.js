@@ -213,6 +213,27 @@ sidebarResizer.addEventListener("keydown", (event) => {
 });
 const graphScroller = document.querySelector(".graph-pan");
 const graphViewport = $("graph-viewport");
+// #graph persists across renders (render() only replaces its children), so
+// delegate node click/keydown here once instead of attaching per node each
+// render. Hover and focus handlers stay per-node.
+const graphEl = $("graph");
+graphEl.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const node = target.closest(".node");
+  if (!node) return;
+  if (target.closest("button, input, textarea, select, a, [popover], .recipe-info")) return;
+  toggleFocusView(node.id.slice(2));
+});
+graphEl.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const node = target.closest(".node");
+  if (!node || target !== node) return;
+  event.preventDefault();
+  toggleFocusView(node.id.slice(2));
+});
 const GRAPH_PAN_MARGIN = 220;
 let graphZoom = 1;
 let savedGraphView = null;
@@ -1695,16 +1716,6 @@ function render(autoFit = false) {
     n.onmouseleave = (event) => { if (!updateFocusFromRelatedNode(event)) scheduleFocusClear(); };
     n.addEventListener("focusin", () => focusNode(key));
     n.addEventListener("focusout", (event) => { if (!updateFocusFromRelatedNode(event)) scheduleFocusClear(); });
-    n.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest("button, input, textarea, select, a, [popover], .recipe-info")) return;
-      toggleFocusView(key);
-    });
-    n.addEventListener("keydown", (event) => {
-      if (event.target !== n || (event.key !== "Enter" && event.key !== " ")) return;
-      event.preventDefault();
-      toggleFocusView(key);
-    });
   });
   if (autoFit) {
     graphZoom = optimalGraphZoom();
