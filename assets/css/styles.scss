@@ -755,7 +755,7 @@ button {
   cursor: pointer;
   border: 1px solid var(--btn-teal-border);
   border-radius: var(--radius-md);
-  color: var(--ink);
+  color: var(--brown-ink);
   font-weight: 700;
   text-shadow: 0 1px 0 rgb(var(--white-rgb) / .55);
   transition: filter .15s, transform .1s;
@@ -1963,6 +1963,16 @@ input {
   line-height: 1.1;
   margin: 4px 0 1px;
   text-shadow: 1px 1px 0 rgb(var(--white-rgb) / .6)
+}
+
+// Goal cards keep a honey background in both themes, so their body text must
+// stay bark regardless of the page text tokens (which lighten in dark mode).
+.canister .tiny {
+  color: var(--brown-mid)
+}
+
+.canister .nh {
+  color: var(--brown-ink)
 }
 
 .goal-info {
