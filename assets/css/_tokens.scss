@@ -45,8 +45,10 @@
   --honey-soft: #ffdc61;            // soft honey (brand gradient)
   --honey-warm: #ffd03e;            // warm honey (brand gradient end)
   --gold: #c18a2e;                  // metallic gold (brand border)
+  --amber: #b36b00;                 // amber/orange heading text
   --butter: #fff3a8;                // bright pale yellow (notice banner)
   --cream: #fff9e6;                 // cream surface wash
+  --cream-white: #fffdf5;           // warm-white surface (near --warm-white-rgb)
   --forest: #17251a;                // dark green-black text (graph legend/pan)
   --brown-mid: #52300d;             // mid brown (legend arrow)
   --brown-title: #5a3500;           // dark brown heading text
@@ -60,6 +62,7 @@
   --teal-deep: #08776e;             // deep teal (step numbers, select border)
   --teal-mid: #168d98;              // mid teal (resizer hover, links, focus)
   --teal-bright: #21a9ae;           // bright teal (resizer handle)
+  --teal-green: #138b7c;            // teal-green (checked select, gradient)
   --teal-muted: #6aa9b2;            // muted teal (secondary button border)
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).

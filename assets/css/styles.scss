@@ -530,7 +530,7 @@ body.graph-panning {
 
 .side h2 {
   font-size: 1.05rem;
-  color: #b36b00;
+  color: var(--amber);
   margin: 2px 0 var(--space-3)
 }
 
@@ -563,10 +563,10 @@ body.graph-panning {
 
 .goal-filter-empty {
   padding: 8px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 6px;
   color: var(--ink2);
-  background: #fffdf5;
+  background: var(--cream-white);
   font-size: .8rem;
   text-align: center
 }
@@ -592,7 +592,7 @@ body.graph-panning {
   padding: 3px 0;
   border: 0;
   border-radius: 0;
-  color: #6b3f00;
+  color: var(--brown-deep);
   background: none;
   box-shadow: none;
   font-family: "Lilita One", "Trebuchet MS", sans-serif;
@@ -614,29 +614,29 @@ body.graph-panning {
   width: 18px;
   height: 18px;
   padding: 0;
-  border: 1.5px solid #87521b;
+  border: 1.5px solid rgb(var(--brown-rgb));
   border-radius: 4px;
-  background: #fff;
+  background: var(--white);
   box-shadow: none;
   cursor: pointer
 }
 
 .goal-group-select:hover:not(:disabled) {
-  border-color: #08776e
+  border-color: var(--teal-deep)
 }
 
 .goal-group-select:checked {
-  border-color: #08776e;
-  background-color: #138b7c
+  border-color: var(--teal-deep);
+  background-color: var(--teal-green)
 }
 
 .goal-group-select:checked {
-  background-image: linear-gradient(45deg, transparent 43%, #fff 43% 55%, transparent 55%), linear-gradient(-45deg, transparent 38%, #fff 38% 50%, transparent 50%)
+  background-image: linear-gradient(45deg, transparent 43%, var(--white) 43% 55%, transparent 55%), linear-gradient(-45deg, transparent 38%, var(--white) 38% 50%, transparent 50%)
 }
 
 .goal-group-label {
   padding: 3px 0;
-  color: #6b3f00;
+  color: var(--brown-deep);
   font-family: "Lilita One", "Trebuchet MS", sans-serif;
   font-size: .88rem
 }
@@ -660,10 +660,10 @@ body.graph-panning {
   gap: 4px;
   margin: 0;
   padding: 3px 5px;
-  border: 1px solid #d5bd85;
+  border: 1px solid var(--tan);
   border-radius: 8px;
-  color: #6b3f00;
-  background: #fffdf5;
+  color: var(--brown-deep);
+  background: var(--cream-white);
   font-weight: 700
 }
 
@@ -686,7 +686,7 @@ body.graph-panning {
   width: 3.5rem;
   min-width: 0;
   padding: 2px 4px;
-  border-color: #d5bd85;
+  border-color: var(--tan);
   text-align: right;
   font-size: .76rem;
   font-weight: 700
