@@ -58,7 +58,9 @@ function storageRemove(keys) {
     try { localStorage.removeItem(key); } catch {}
   }
 }
-document.documentElement.dataset.theme = storageGet(STORAGE_KEYS.theme) === "dark" ? "dark" : "light";
+const savedTheme = storageGet(STORAGE_KEYS.theme);
+const prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+document.documentElement.dataset.theme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark) ? "dark" : "light";
 function removeStoredProgress() {
   storageRemove(PROGRESS_STORAGE_KEYS);
 }
