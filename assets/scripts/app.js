@@ -1239,8 +1239,7 @@ function makeNode(k, P) {
       + " · " + purchase.shop));
   }
 
-  const have = Math.max(0, GROSS[k] - need);
-  const ratio = fmt(have) + " / " + fmt(GROSS[k]);
+  const ratio = fmt(own) + " / " + fmt(GROSS[k]);
   n.append(h("div", "need " + (need === 0 ? "ok" : "todo"),
     need === 0 ? "✓ " + ratio : ratio));
   const sliderMax = Math.max(GROSS[k] || 0, own, 1);
@@ -1250,7 +1249,7 @@ function makeNode(k, P) {
   slider.max = String(sliderMax);
   slider.step = "1";
   slider.value = String(Math.min(own, sliderMax));
-  slider.style.setProperty("--pct", pct + "%");
+  slider.style.setProperty("--pct", (Math.min(own, sliderMax) / sliderMax) * 100 + "%");
   slider.setAttribute("aria-label", it.name + " owned amount slider");
   slider.oninput = () => {
     const v = Number(slider.value);
@@ -1771,10 +1770,10 @@ function render(autoFit = false) {
   gather.replaceChildren(); todo.replaceChildren();
   gatherKeys().filter((k) => GROSS[k] > 0).map((k) => [k, remaining(P, k)]).sort((a, b) => b[1] / GROSS[b[0]] - a[1] / GROSS[a[0]]).forEach(([k, r]) =>
     gather.append(listRow(k,
-      r === 0 ? "✓ done" : fmt(GROSS[k] - r) + " / " + fmt(GROSS[k]), pctOf(P, k), r === 0)));
+      r === 0 ? "✓ done" : fmt(inv[k] || 0) + " / " + fmt(GROSS[k]), pctOf(P, k), r === 0)));
   [...D.order].reverse().filter((k) => GROSS[k] > 0).forEach((k) =>
     todo.append(listRow(k,
-      P.craft[k] === 0 ? "✓ done" : fmt(GROSS[k] - P.craft[k]) + " / " + fmt(GROSS[k]), pctOf(P, k), P.craft[k] === 0)));
+      P.craft[k] === 0 ? "✓ done" : fmt(inv[k] || 0) + " / " + fmt(GROSS[k]), pctOf(P, k), P.craft[k] === 0)));
 }
 
 $("steps").append(...STEP_SIZES.map((s) => {
