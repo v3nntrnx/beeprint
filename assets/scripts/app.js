@@ -157,11 +157,16 @@ function placeGraphControls(onMobile = graphControlsBreakpoint.matches) {
 placeGraphControls();
 graphControlsBreakpoint.addEventListener("change", (event) => placeGraphControls(event.matches));
 const SIDEBAR_MIN_WIDTH = 72, SIDEBAR_COMPACT_THRESHOLD = 132, SIDEBAR_MAX_WIDTH = 440;
+// Cache the current --sidebar-width string so saveInventory does not force a
+// style recalc on every save. setSidebarWidth below is the only writer of the
+// property, so it keeps this in sync (drag, keyboard, window resize, init).
+let sidebarWidthValue = getComputedStyle(app).getPropertyValue("--sidebar-width").trim() || "290px";
 function setSidebarWidth(value, persist = false) {
   const width = Number(value);
   if (!Number.isFinite(width)) return;
   const next = Math.round(Math.max(SIDEBAR_MIN_WIDTH, Math.min(SIDEBAR_MAX_WIDTH, width)));
   app.style.setProperty("--sidebar-width", next + "px");
+  sidebarWidthValue = next + "px";
   const compact = next <= SIDEBAR_COMPACT_THRESHOLD && innerWidth > 900;
   const modeChanged = app.classList.contains("compact-sidebar") !== compact;
   app.classList.toggle("compact-sidebar", compact);
@@ -494,7 +499,7 @@ function saveInventory() {
   storageSet(STORAGE_KEYS.purchasedGoals, JSON.stringify([...purchasedGoals]));
   storageSet(STORAGE_KEYS.hiddenCraftItems, JSON.stringify([...hiddenCraftItems]));
   storageSet(STORAGE_KEYS.step, String(step));
-  storageSet(SIDEBAR_WIDTH_STORAGE_KEY, getComputedStyle(app).getPropertyValue("--sidebar-width").trim());
+  storageSet(SIDEBAR_WIDTH_STORAGE_KEY, sidebarWidthValue);
   updateSaveIndicator();
   return saved;
 }
