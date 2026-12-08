@@ -1497,7 +1497,9 @@ function listRow(k, value, pct, done) {
   return r;
 }
 
+let goalSearchTimer = 0;
 function buildChips() {
+  clearTimeout(goalSearchTimer); goalSearchTimer = 0;
   const c = $("goals"); c.replaceChildren();
   const groups = new Map();
   for (const [g, v] of Object.entries(D.goals)) {
@@ -1604,8 +1606,12 @@ function buildChips() {
 }
 
 $("goal-search").addEventListener("input", () => {
-  buildChips();
-  updateGoalProgressBadges();
+  clearTimeout(goalSearchTimer);
+  goalSearchTimer = setTimeout(() => {
+    goalSearchTimer = 0;
+    buildChips();
+    updateGoalProgressBadges();
+  }, 120);
 });
 
 function render(autoFit = false) {
