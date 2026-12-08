@@ -12,9 +12,13 @@ import {
   parseAmount,
   percentComplete,
   remaining as remainingFor,
+  sliderState,
   totalCraftingMinutes as totalCraftingMinutesFor,
   validateInventory,
 } from "./core.js";
+import { ITEM_OBTAINMENT_GUIDES, wikiGuideUrl } from "./item-guides.js";
+import { initTutorial } from "./tutorial.js";
+import { uiIcon } from "./ui-icons.js";
 
 const D = JSON.parse(document.getElementById("app-data").textContent);
 document.getElementById("tagline").textContent = D.quotes[Math.floor(Math.random() * D.quotes.length)];
@@ -58,7 +62,9 @@ function storageRemove(keys) {
     try { localStorage.removeItem(key); } catch {}
   }
 }
-document.documentElement.dataset.theme = storageGet(STORAGE_KEYS.theme) === "dark" ? "dark" : "light";
+const savedTheme = storageGet(STORAGE_KEYS.theme);
+const prefersDark = typeof window.matchMedia === "function" && window.matchMedia("(prefers-color-scheme: dark)").matches;
+document.documentElement.dataset.theme = savedTheme === "dark" || (savedTheme !== "light" && prefersDark) ? "dark" : "light";
 function removeStoredProgress() {
   storageRemove(PROGRESS_STORAGE_KEYS);
 }
@@ -119,7 +125,7 @@ function setDarkTheme(enabled, persist = false) {
   themeToggle.title = enabled ? "Switch to light theme" : "Switch to dark theme";
   themeToggleIcon.textContent = enabled ? "☀" : "☾";
   colorSchemeMeta.content = enabled ? "dark" : "light";
-  themeColorMeta.content = enabled ? "#111820" : "#7bc5d5";
+  themeColorMeta.content = enabled ? "#1b2a35" : "#fff6dc";
   if (persist && !storageSet(STORAGE_KEYS.theme, enabled ? "dark" : "light")) {
     status("Theme changed, but this browser could not save your preference.", "error");
     return false;
@@ -157,11 +163,16 @@ function placeGraphControls(onMobile = graphControlsBreakpoint.matches) {
 placeGraphControls();
 graphControlsBreakpoint.addEventListener("change", (event) => placeGraphControls(event.matches));
 const SIDEBAR_MIN_WIDTH = 72, SIDEBAR_COMPACT_THRESHOLD = 132, SIDEBAR_MAX_WIDTH = 440;
+// Cache the current --sidebar-width string so saveInventory does not force a
+// style recalc on every save. setSidebarWidth below is the only writer of the
+// property, so it keeps this in sync (drag, keyboard, window resize, init).
+let sidebarWidthValue = getComputedStyle(app).getPropertyValue("--sidebar-width").trim() || "290px";
 function setSidebarWidth(value, persist = false) {
   const width = Number(value);
   if (!Number.isFinite(width)) return;
   const next = Math.round(Math.max(SIDEBAR_MIN_WIDTH, Math.min(SIDEBAR_MAX_WIDTH, width)));
   app.style.setProperty("--sidebar-width", next + "px");
+  sidebarWidthValue = next + "px";
   const compact = next <= SIDEBAR_COMPACT_THRESHOLD && innerWidth > 900;
   const modeChanged = app.classList.contains("compact-sidebar") !== compact;
   app.classList.toggle("compact-sidebar", compact);
@@ -208,6 +219,27 @@ sidebarResizer.addEventListener("keydown", (event) => {
 });
 const graphScroller = document.querySelector(".graph-pan");
 const graphViewport = $("graph-viewport");
+// #graph persists across renders (render() only replaces its children), so
+// delegate node click/keydown here once instead of attaching per node each
+// render. Hover and focus handlers stay per-node.
+const graphEl = $("graph");
+graphEl.addEventListener("click", (event) => {
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const node = target.closest(".node");
+  if (!node) return;
+  if (target.closest("button, input, textarea, select, a, [popover], .recipe-info")) return;
+  toggleFocusView(node.id.slice(2));
+});
+graphEl.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const target = event.target instanceof Element ? event.target : null;
+  if (!target) return;
+  const node = target.closest(".node");
+  if (!node || target !== node) return;
+  event.preventDefault();
+  toggleFocusView(node.id.slice(2));
+});
 const GRAPH_PAN_MARGIN = 220;
 let graphZoom = 1;
 let savedGraphView = null;
@@ -494,7 +526,7 @@ function saveInventory() {
   storageSet(STORAGE_KEYS.purchasedGoals, JSON.stringify([...purchasedGoals]));
   storageSet(STORAGE_KEYS.hiddenCraftItems, JSON.stringify([...hiddenCraftItems]));
   storageSet(STORAGE_KEYS.step, String(step));
-  storageSet(SIDEBAR_WIDTH_STORAGE_KEY, getComputedStyle(app).getPropertyValue("--sidebar-width").trim());
+  storageSet(SIDEBAR_WIDTH_STORAGE_KEY, sidebarWidthValue);
   updateSaveIndicator();
   return saved;
 }
@@ -794,20 +826,6 @@ function btn(label, cls, fn, disabled) {
   const b = h("button", cls, label); b.disabled = !!disabled; b.onclick = fn; return b;
 }
 
-function uiIcon(name) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("aria-hidden", "true");
-  svg.setAttribute("focusable", "false");
-  const paths = {
-    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
-    "eye-off": '<path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a14 14 0 0 1-3.2 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 0 0 3-.5"/>',
-    buy: '<path d="M3 4h2l2.2 11h10.9l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',
-  };
-  svg.innerHTML = paths[name];
-  return svg;
-}
-
 // Icons are resolved from a build-time extension map, so browsers never request
 // a format that does not exist. Emoji remain the fallback for missing images.
 const iconState = {};
@@ -827,150 +845,6 @@ function ico(emoji, key) {
   image.onerror = () => { iconState[key] = false; };
   image.src = source;
   return span;
-}
-
-const WIKI_ITEM_PAGES = {
-  coconuts: "Coconut",
-  sunflower_seeds: "Sunflower Seed",
-  pineapples: "Pineapple",
-  strawberries: "Strawberry",
-  blueberries: "Blueberry",
-  royal_jellies: "Royal Jelly",
-  magic_beans: "Magic Bean",
-  honeysuckles: "Honeysuckle",
-  neonberries: "Neonberry",
-  bitterberries: "Bitterberry",
-  stingers: "Stinger",
-  spirit_petals: "Spirit Petal",
-  refreshing_vials: "Refreshing Vial",
-  satisfying_vials: "Satisfying Vial",
-  motivating_vials: "Motivating Vial",
-  oils: "Oil",
-  enzymes: "Enzymes",
-  red_extracts: "Red Extract",
-  blue_extracts: "Blue Extract",
-  tropical_drinks: "Tropical Drink",
-  moon_charms: "Moon Charm",
-  star_jellies: "Royal Jelly#Star_Jelly",
-  soft_waxes: "Soft Wax",
-  hard_waxes: "Hard Wax",
-  caustic_waxes: "Caustic Wax",
-  purple_potions: "Purple Potion",
-  super_smoothies: "Super Smoothie",
-  turpentines: "Turpentine",
-  treats: "Treat",
-  gold_eggs: "Egg#Gold_Egg",
-  diamond_eggs: "Egg#Diamond_Egg",
-  invigorating_vials: "Invigorating Vial",
-  comforting_vials: "Comforting Vial",
-  swirled_waxes: "Swirled Wax",
-  jelly_beans: "Jelly Beans",
-  cogs: "Cog",
-  red_drives: "Drives#Red_Drive",
-  blue_drives: "Drives#Blue_Drive",
-  white_drives: "Drives#White_Drive",
-  glitched_drives: "Drives#Glitched_Drive",
-  cadet_badges: "Badges",
-  hotshot_badges: "Badges",
-  ace_badges: "Badges",
-  master_badges: "Badges",
-  grandmaster_badges: "Badges",
-  riley_quests: "Riley Bee",
-  bucko_quests: "Bucko Bee",
-  gold_cog_amulets: "Cog Amulet",
-  diamond_cog_amulets: "Cog Amulet",
-  tickets: "Ticket",
-};
-
-const ITEM_OBTAINMENT_GUIDES = {
-  honey: [
-    "Convert pollen at your hive; some pollen can also be instantly converted.",
-    "Honey also comes from quests, mobs, field tokens, Sparkles, Goo, the Ant Challenge, and Mythic Meteor Showers.",
-  ],
-  coconuts: [
-    "Defeat Coconut Crab, farm Coconut Field, or grow sprouts there; the Coconut Dispenser also grants coconuts.",
-    "Other sources include Armored Aphids, Memory Matches, planters, Puffshrooms, and Sticker Stack rewards.",
-  ],
-  magic_beans: [
-    "Buy them for 20 tickets at the Magic Bean Shop, or earn them from Stick Bug Challenge, Wind Shrine, Memory Match, and quests.",
-    "They can also drop from mobs, sprouts, planters, leaves, and field pollen.",
-  ],
-  sunflower_seeds: [
-    "Collect them in Sunflower Field; leaves, Sparkles, and sprouts there can also yield seeds.",
-    "Other sources include mobs, planters, Memory Matches, quests, and Sticker Stack rewards.",
-  ],
-  pineapples: [
-    "Collect them in Pineapple Patch; using the Treat Dispenser also grants one.",
-    "Ant Challenge, Memory Matches, quests, mobs, sprouts, planters, Sparkles, and Puffshrooms can also reward pineapples.",
-  ],
-  strawberries: [
-    "Use the Strawberry Dispenser near Red HQ, or collect them in red fields such as Strawberry, Mushroom, Rose, and Pepper Patch.",
-    "They can also drop from Ladybugs, Scorpions, King Beetle, sprouts, planters, Puffshrooms, and Memory Matches.",
-  ],
-  blueberries: [
-    "Use the Blueberry Dispenser inside Blue HQ, or collect them in blue fields.",
-    "Other sources include mobs, field leaves, sprouts, planters, Puffshrooms, Memory Matches, and quests.",
-  ],
-  tropical_drinks: [
-    "Brown Bear and Black Bear quests can reward them; Coconut Crab drops them, with amounts based on defeat time.",
-    "Other sources include Coconut Field sprouts, Memory Matches, Windy Bee, Armored Aphids, and fully grown planters harvested in Coconut Field.",
-  ],
-  stingers: [
-    "Rogue Vicious Bee drops stingers; rare drops can also come from Aphids, Scorpions, and Spiders.",
-    "Other sources include the Ticket Shop, quests, Memory Match, and planters.",
-  ],
-  oils: [
-    "Boss drops include Tunnel Bear, Coconut Crab, Stump Snail, and Stick Bug; some other mobs can drop Oil too.",
-    "Also awarded by Stick Bug and Robo Bear Challenges, Wind Shrine donations, Memory Matches, and quests.",
-    "Oil can also drop in Sunflower Field and from sprouts or planters.",
-  ],
-  enzymes: [
-    "Drops include Armored Aphid, King Beetle, Tunnel Bear, Coconut Crab, Stick Bug, and Stick Bug Challenge rewards.",
-    "Also from Memory Matches, quests, Pineapple Patch, sprouts, and planters.",
-  ],
-  red_extracts: [
-    "Other sources include Wind Shrine rewards, Mega or Extreme Memory Matches, Sticker Stack rewards, and quests.",
-    "Rare drops can come from red-field mobs, sprouts, planters, and leaves.",
-  ],
-  blue_extracts: [
-    "Other sources include Wind Shrine rewards, Mega or Extreme Memory Matches, bundles, and Sticker Stack rewards.",
-    "Drops can come from blue-field mobs, sprouts, planters, and leaves.",
-  ],
-  gumdrops: [
-    "Buy 3 at a time from the Gumdrop Shop for 1 ticket.",
-    "Other sources include quests, Stick Bug Challenge rewards, planters, mobs, Puffshrooms, sprouts, and Memory Matches.",
-  ],
-  glue: [
-    "Claim Glue from the Glue Dispenser in Gummy Bear's Lair; quests, Wind Shrine rewards, Memory Matches, and challenges can also give it.",
-    "Drops include Spider, Werewolf, Puffshroom, King Beetle, Coconut Crab, and Stump Snail; planters and some fields can yield it too.",
-  ],
-  neonberries: [
-    "Robo Bear Challenge commonly rewards them; drops can come from mobs, sprouts, planters, and Mythic Meteors.",
-    "They can also be found in some fields, from Sparkles, quests, and Sticker Stack rewards.",
-  ],
-  bitterberries: [
-    "Drops include Coconut Crab, Mondo Chick, Commando Chick, and other mobs; they can also come from fields, sprouts, and planters.",
-    "Quests, Mythic Meteors, Cub Buddy, and Sticker Stack rewards can provide Bitterberries too.",
-  ],
-  royal_jellies: [
-    "Buy from the Royal Jelly Shop for Honey: it starts at 250,000 and rises by 10,000 per jelly to a 1,000,000 cap.",
-    "The Royal Jelly Dispenser also sells them for 6 tickets; quests, tokens, mobs, planters, Memory Matches, and other rewards can provide them too.",
-  ],
-  diamond_eggs: [
-    "A guaranteed Diamond Egg token is past the Bear Gate, beneath Onett's platform.",
-    "Buy one from the Ticket Tent for 400 tickets. Quests, Robo Bear Challenge, Extreme Memory Matches, mobs, sprouts, planters, and other rare rewards can also provide Diamond Eggs.",
-  ],
-  tickets: [
-    "Earn them from badges and some bear quests, or buy them with Honey at the Ticket Shop.",
-    "Other sources include the Wealth Clock, Memory Matches, planters, mobs, Mythic Meteors, Stockings, stickers, and codes.",
-  ],
-};
-
-function wikiGuideUrl(itemKey, itemName, goal = false) {
-  const [page, fragment] = goal ? [itemName, ""] : (WIKI_ITEM_PAGES[itemKey] || itemName).split("#");
-  return "https://bee-swarm-simulator.fandom.com/wiki/"
-    + encodeURIComponent(page.replace(/ /g, "_"))
-    + (fragment ? "#" + fragment : "");
 }
 
 function openItemGuide(itemKey, goal = false) {
@@ -1121,6 +995,10 @@ function openPurchaseDialog(item) {
   quantityInput.select();
 }
 
+// Committing a slider value re-renders the graph, which replaces the element;
+// remember which card's slider to refocus so keyboard arrow keys keep working.
+let refocusSliderKey = null;
+
 function makeNode(k, P) {
   const it = D.items[k], recipe = D.recipes[k];
   const own = inv[k] || 0, need = remaining(P, k), pct = pctOf(P, k);
@@ -1207,10 +1085,45 @@ function makeNode(k, P) {
       + " · " + purchase.shop));
   }
 
-  n.append(h("div", "need " + (need === 0 ? "ok" : "todo"),
-    need === 0 ? "✓ Covered" : (recipe && !hiddenCraftItems.has(k) ? "Craft " : "Gather ") + fmt(need) + " more"));
-  n.append(h("div", "tiny", "of " + fmt(GROSS[k]) + " needed in total"));
-  const bar = h("div", "bar"), fill = h("i"); fill.style.width = pct + "%"; bar.append(fill); n.append(bar);
+  const have = Math.max(0, (GROSS[k] || 0) - need);
+  const needRow = h("div", "need-row");
+  const needEl = h("div", "need " + (need === 0 ? "ok" : "todo"),
+    need === 0 ? "✓ Done" : fmt(need) + " left");
+  const subEl = h("div", "tiny", fmt(have) + "/" + fmt(GROSS[k]) + " total");
+  needRow.append(needEl, subEl);
+  n.append(needRow);
+  const { covered, max: sliderMax, value: sliderValue, pct: sliderPct } = sliderState(GROSS[k], P.demand[k], own);
+  const slider = h("input", "count-slider");
+  slider.type = "range";
+  slider.min = "0";
+  slider.max = String(sliderMax);
+  slider.step = "1";
+  slider.value = String(sliderValue);
+  slider.style.setProperty("--pct", sliderPct + "%");
+  slider.setAttribute("aria-label", it.name + " owned amount slider");
+  slider.oninput = () => {
+    const raw = Number(slider.value);
+    const v = Math.max(covered, raw);
+    if (raw !== v) slider.value = String(v);
+    const nextOwn = Math.max(0, v - covered);
+    const nextNeed = Math.max(0, (P.demand[k] || 0) - nextOwn);
+    const nextHave = Math.max(0, (GROSS[k] || 0) - nextNeed);
+    input.value = k === "honey" ? fmt(nextOwn) : num(nextOwn);
+    needEl.textContent = nextNeed === 0 ? "✓ Done" : fmt(nextNeed) + " left";
+    needEl.className = "need " + (nextNeed === 0 ? "ok" : "todo");
+    n.classList.toggle("ok", nextNeed === 0);
+    subEl.textContent = fmt(nextHave) + "/" + fmt(GROSS[k]) + " total";
+    slider.style.setProperty("--pct", (sliderMax ? (v / sliderMax) * 100 : 0) + "%");
+  };
+  slider.onchange = () => {
+    const v = Math.max(covered, Number(slider.value));
+    const nextOwn = Math.max(0, v - covered);
+    if (!Number.isSafeInteger(nextOwn) || nextOwn < 0) return;
+    refocusSliderKey = k;
+    send({ item: k, action: "set", amount: nextOwn });
+    refocusSliderKey = null;
+  };
+  n.append(slider);
 
   return n;
 }
@@ -1219,12 +1132,21 @@ function goalPct(g) {
   return purchasedGoals.has(g) ? 0 : goalProgress(D, inv, g, GOAL_GROSS[g], { gatherOnly: hiddenCraftItems });
 }
 
+// Goal badge elements are recreated by buildChips, so cache them and clear the
+// cache there. Writing only on change avoids redundant DOM mutations each render.
+const goalBadgeCache = new Map();
 function updateGoalProgressBadges() {
   if (app.classList.contains("compact-sidebar")) return;
   for (const goal of Object.keys(D.goals)) {
-    const progress = $("gp-" + goal);
-    if (!progress || progress.parentElement.hidden) continue;
-    progress.textContent = goalPct(goal).toFixed(0) + "%";
+    let progress = goalBadgeCache.get(goal);
+    if (!progress) {
+      progress = $("gp-" + goal);
+      if (!progress) continue;
+      goalBadgeCache.set(goal, progress);
+    }
+    if (progress.parentElement.hidden) continue;
+    const text = goalPct(goal).toFixed(0) + "%";
+    if (progress.textContent !== text) progress.textContent = text;
   }
 }
 
@@ -1497,7 +1419,10 @@ function listRow(k, value, pct, done) {
   return r;
 }
 
+let goalSearchTimer = 0;
 function buildChips() {
+  clearTimeout(goalSearchTimer); goalSearchTimer = 0;
+  goalBadgeCache.clear();
   const c = $("goals"); c.replaceChildren();
   const groups = new Map();
   for (const [g, v] of Object.entries(D.goals)) {
@@ -1604,8 +1529,12 @@ function buildChips() {
 }
 
 $("goal-search").addEventListener("input", () => {
-  buildChips();
-  updateGoalProgressBadges();
+  clearTimeout(goalSearchTimer);
+  goalSearchTimer = setTimeout(() => {
+    goalSearchTimer = 0;
+    buildChips();
+    updateGoalProgressBadges();
+  }, 120);
 });
 
 function render(autoFit = false) {
@@ -1628,8 +1557,9 @@ function render(autoFit = false) {
   const required = selectedFocusKey ? requiredNodeKeys(selectedFocusKey) : null;
   const totalMinutes = totalCraftingMinutes(P);
   const totalCraftTime = $("craft-time-total");
+  const totalCraftTimeText = $("craft-time-text");
   totalCraftTime.hidden = totalMinutes === 0;
-  totalCraftTime.textContent = "Blender time: " + formatCraftingTime(totalMinutes);
+  totalCraftTimeText.textContent = "Blender time: " + formatCraftingTime(totalMinutes);
   if (document.activeElement !== ticketBalance) ticketBalance.value = num(inv.tickets || 0);
   const restoreSavedView = !autoFit && restoreGraphViewOnRender && savedGraphView;
   g.replaceChildren();
@@ -1674,16 +1604,6 @@ function render(autoFit = false) {
     n.onmouseleave = (event) => { if (!updateFocusFromRelatedNode(event)) scheduleFocusClear(); };
     n.addEventListener("focusin", () => focusNode(key));
     n.addEventListener("focusout", (event) => { if (!updateFocusFromRelatedNode(event)) scheduleFocusClear(); });
-    n.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target : null;
-      if (target?.closest("button, input, textarea, select, a, [popover], .recipe-info")) return;
-      toggleFocusView(key);
-    });
-    n.addEventListener("keydown", (event) => {
-      if (event.target !== n || (event.key !== "Enter" && event.key !== " ")) return;
-      event.preventDefault();
-      toggleFocusView(key);
-    });
   });
   if (autoFit) {
     graphZoom = optimalGraphZoom();
@@ -1698,6 +1618,11 @@ function render(autoFit = false) {
   }
   scheduleDrawEdges();
   focusNode(null);
+  if (refocusSliderKey) {
+    const key = refocusSliderKey;
+    refocusSliderKey = null;
+    $("n-" + key)?.querySelector(".count-slider")?.focus({ preventScroll: true });
+  }
   if (autoFit) scheduleGraphViewSave();
   updateGoalProgressBadges();
 
@@ -1708,7 +1633,7 @@ function render(autoFit = false) {
       r === 0 ? "✓ done" : fmt(r) + " left of " + fmt(GROSS[k]), pctOf(P, k), r === 0)));
   [...D.order].reverse().filter((k) => GROSS[k] > 0).forEach((k) =>
     todo.append(listRow(k,
-      P.craft[k] === 0 ? "✓ done" : num(P.craft[k]) + " to craft", pctOf(P, k), P.craft[k] === 0)));
+      P.craft[k] === 0 ? "✓ done" : fmt(P.craft[k]) + " left of " + fmt(GROSS[k]), pctOf(P, k), P.craft[k] === 0)));
 }
 
 $("steps").append(...STEP_SIZES.map((s) => {
@@ -1808,151 +1733,24 @@ $("requirements-download").onclick = () => {
   status("Inventory and requirements downloaded.", "ok");
 };
 $("requirements-close").onclick = () => requirementsDialog.close();
-const TUTORIAL_KEY = "beePrintTutorialComplete";
-const tutorialLayer = $("tutorial-layer"), tutorialCard = tutorialLayer.querySelector(".tutorial-card");
-const tutorialSteps = [
-  { selector: "#goal-btn-gummyballer", title: "Choose your goals", copy: "Pick the items you want to make or buy. Select more than one to combine their material requirements." },
-  { selector: "#n-gumdrops", title: "Focus on a recipe", copy: "Click a plan card to focus the graph on that item's recipes and ingredients. Click it again or press Escape to return to the full plan." },
-  ...(innerWidth > 900 ? [{
-    selector: "#sidebar-resizer",
-    title: "Use compact mode",
-    copy: "After the tutorial, drag the divider beside the sidebar left until it becomes icon-only. Drag it right to show labels again. You can also focus the divider and use the Left and Right arrow keys.",
-  }] : []),
-  { selector: ".graph-ticket-balance", title: "Track your tickets", copy: "Change your ticket amount here. BeePrint uses this balance when checking shop purchases." },
-  { selector: "#n-swirled_waxes .recipe-plan-toggle", title: "Hide ingredients when needed", copy: "The eye button switches an item to gather-or-buy-only, so its recipe ingredients no longer expand into your plan." },
-  { selector: "#n-gumdrops .buy-item", title: "Open the shop", copy: "Use the cart button to choose a number of bundles, review the total cost, and confirm a purchase." },
-  { selector: ".lists .panel:first-child h2", title: "Track your progress", copy: "These lists summarize what remains to gather and craft across your selected goals." },
-  { selector: "#export-requirements", title: "Take your plan with you", copy: "Export a readable inventory and requirements list whenever you need it. You can skip or finish the tour at any time." },
-];
-let tutorialStarted = false, tutorialIndex = 0, tutorialTarget = null, tutorialOriginalGoals = [], tutorialOriginalMobileView = "goals";
-function hasCompletedTutorial() {
-  if (storageConsent && storageGet(TUTORIAL_KEY) === "yes") return true;
-  try { return sessionStorage.getItem(TUTORIAL_KEY) === "yes"; } catch { return false; }
-}
-function rememberTutorialCompletion() {
-  if (storageConsent && storageToggle.checked && storageSet(TUTORIAL_KEY, "yes")) return;
-  try { sessionStorage.setItem(TUTORIAL_KEY, "yes"); } catch {}
-}
-function positionTutorial() {
-  if (!tutorialTarget || tutorialLayer.hidden) return;
-  const rect = tutorialTarget.getBoundingClientRect();
-  const panelRect = tutorialCard.getBoundingClientRect();
-  tutorialLayer.style.setProperty("--spot-x", rect.left + rect.width / 2 + "px");
-  tutorialLayer.style.setProperty("--spot-y", rect.top + rect.height / 2 + "px");
-  tutorialLayer.style.setProperty("--spot-width", Math.max(26, rect.width / 2 + 12) + "px");
-  tutorialLayer.style.setProperty("--spot-height", Math.max(22, rect.height / 2 + 12) + "px");
-  const gap = 14, margin = 16, centerX = rect.left + rect.width / 2, centerY = rect.top + rect.height / 2;
-  const candidates = [
-    { left: centerX - panelRect.width / 2, top: rect.bottom + gap },
-    { left: centerX - panelRect.width / 2, top: rect.top - panelRect.height - gap },
-    { left: rect.right + gap, top: centerY - panelRect.height / 2 },
-    { left: rect.left - panelRect.width - gap, top: centerY - panelRect.height / 2 },
-  ];
-  const fits = candidates.find(({ left, top }) => left >= margin && top >= margin
-    && left + panelRect.width <= innerWidth - margin && top + panelRect.height <= innerHeight - margin
-    && (left + panelRect.width <= rect.left || left >= rect.right
-      || top + panelRect.height <= rect.top || top >= rect.bottom));
-  const placement = fits || {
-    left: Math.max(margin, Math.min(innerWidth - panelRect.width - margin, centerX - panelRect.width / 2)),
-    top: Math.max(margin, Math.min(innerHeight - panelRect.height - margin, rect.top - panelRect.height - gap)),
-  };
-  tutorialCard.style.left = placement.left + "px";
-  tutorialCard.style.top = placement.top + "px";
-}
-function showTutorialStep() {
-  if (tutorialTarget) tutorialTarget.classList.remove("tutorial-target");
-  const stepInfo = tutorialSteps[tutorialIndex];
-  if (innerWidth <= 900) {
-    setMobileView(stepInfo.selector.startsWith("#goal-btn") ? "goals" : "plan", false);
-  }
-  const target = document.querySelector(stepInfo.selector);
-  if (!target) {
-    status("The tutorial could not find a page item. You can continue using BeePrint normally.", "error");
-    finishTutorial();
-    return;
-  }
-  tutorialTarget = target;
-  tutorialTarget.classList.add("tutorial-target");
-  $("tutorial-title").textContent = stepInfo.title;
-  $("tutorial-copy").textContent = stepInfo.copy;
-  $("tutorial-step-count").textContent = "Step " + (tutorialIndex + 1) + " of " + tutorialSteps.length;
-  $("tutorial-back").disabled = tutorialIndex === 0;
-  $("tutorial-next").textContent = tutorialIndex === tutorialSteps.length - 1 ? "Finish" : "Next";
-  tutorialTarget.scrollIntoView({ block: "nearest", inline: "nearest" });
-  requestAnimationFrame(positionTutorial);
-  setTimeout(positionTutorial, 160);
-}
-function startTutorial(replay = false) {
-  if (tutorialStarted || (!replay && hasCompletedTutorial()) || storageDialog.open) return;
-  tutorialStarted = true;
-  tutorialOriginalGoals = [...sel];
-  tutorialOriginalMobileView = app.classList.contains("mobile-plan-view") ? "plan" : "goals";
-  sel = [...new Set([...sel, "gummyballer", "heat_treated_planter", "cobalt_guard"])];
-  refreshGross();
-  buildChips();
-  render(true);
-  app.inert = true;
-  tutorialLayer.hidden = false;
-  tutorialIndex = 0;
-  showTutorialStep();
-  $("tutorial-next").focus();
-}
-function finishTutorial() {
-  if (!tutorialStarted) return;
-  tutorialStarted = false;
-  if (tutorialTarget) tutorialTarget.classList.remove("tutorial-target");
-  tutorialTarget = null;
-  tutorialLayer.hidden = true;
-  app.inert = false;
-  if (innerWidth <= 900) setMobileView(tutorialOriginalMobileView);
-  sel = tutorialOriginalGoals;
-  if (storageConsent && storageToggle.checked) storageSet(STORAGE_KEYS.goals, JSON.stringify(sel));
-  refreshGross();
-  buildChips();
-  render(true);
-  rememberTutorialCompletion();
-}
-$("tutorial-skip").onclick = finishTutorial;
-$("tutorial-open").addEventListener("click", () => startTutorial(true));
-$("mobile-help-button").addEventListener("click", () => startTutorial(true));
-$("tutorial-back").onclick = () => {
-  if (tutorialIndex > 0) {
-    tutorialIndex--;
-    showTutorialStep();
-    $("tutorial-next").focus();
-  }
-};
-$("tutorial-next").onclick = () => {
-  if (tutorialIndex === tutorialSteps.length - 1) {
-    finishTutorial();
-    return;
-  }
-  tutorialIndex++;
-  showTutorialStep();
-  $("tutorial-next").focus();
-};
-tutorialCard.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    event.preventDefault();
-    finishTutorial();
-  } else if (event.key === "Tab") {
-    const buttons = [...tutorialCard.querySelectorAll("button:not(:disabled)")];
-    const first = buttons[0], last = buttons[buttons.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
+initTutorial({
+  $,
+  app,
+  storageDialog,
+  storageToggle,
+  hasStorageConsent: () => storageConsent,
+  storageGet,
+  storageSet,
+  setMobileView,
+  getSelectedGoals: () => sel,
+  setSelectedGoals: (goals) => { sel = goals; },
+  clearFocusPath: () => { selectedFocusPath = []; },
+  refreshGross,
+  buildChips,
+  render,
+  status,
+  goalsStorageKey: STORAGE_KEYS.goals,
 });
-window.addEventListener("resize", positionTutorial);
-if (storageDialog.open) {
-  storageDialog.addEventListener("close", () => setTimeout(startTutorial, 0), { once: true });
-} else {
-  setTimeout(startTutorial, 0);
-}
 const importFile = $("import-file");
 const MAX_IMPORT_BYTES = 2 * 1024 * 1024;
 $("import-json").onclick = () => importFile.click();
