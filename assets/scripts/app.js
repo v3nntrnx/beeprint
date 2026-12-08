@@ -1239,9 +1239,10 @@ function makeNode(k, P) {
       + " · " + purchase.shop));
   }
 
+  const have = Math.max(0, GROSS[k] - need);
+  const ratio = fmt(have) + " / " + fmt(GROSS[k]);
   n.append(h("div", "need " + (need === 0 ? "ok" : "todo"),
-    need === 0 ? "✓ Covered" : (recipe && !hiddenCraftItems.has(k) ? "Craft " : "Gather ") + fmt(need) + " more"));
-  n.append(h("div", "tiny", "of " + fmt(GROSS[k]) + " needed in total"));
+    need === 0 ? "✓ " + ratio : ratio));
   const sliderMax = Math.max(GROSS[k] || 0, own, 1);
   const slider = h("input", "count-slider");
   slider.type = "range";
@@ -1770,10 +1771,10 @@ function render(autoFit = false) {
   gather.replaceChildren(); todo.replaceChildren();
   gatherKeys().filter((k) => GROSS[k] > 0).map((k) => [k, remaining(P, k)]).sort((a, b) => b[1] / GROSS[b[0]] - a[1] / GROSS[a[0]]).forEach(([k, r]) =>
     gather.append(listRow(k,
-      r === 0 ? "✓ done" : fmt(r) + " left of " + fmt(GROSS[k]), pctOf(P, k), r === 0)));
+      r === 0 ? "✓ done" : fmt(GROSS[k] - r) + " / " + fmt(GROSS[k]), pctOf(P, k), r === 0)));
   [...D.order].reverse().filter((k) => GROSS[k] > 0).forEach((k) =>
     todo.append(listRow(k,
-      P.craft[k] === 0 ? "✓ done" : num(P.craft[k]) + " to craft", pctOf(P, k), P.craft[k] === 0)));
+      P.craft[k] === 0 ? "✓ done" : fmt(GROSS[k] - P.craft[k]) + " / " + fmt(GROSS[k]), pctOf(P, k), P.craft[k] === 0)));
 }
 
 $("steps").append(...STEP_SIZES.map((s) => {
