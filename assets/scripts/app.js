@@ -119,7 +119,7 @@ function setDarkTheme(enabled, persist = false) {
   themeToggle.title = enabled ? "Switch to light theme" : "Switch to dark theme";
   themeToggleIcon.textContent = enabled ? "☀" : "☾";
   colorSchemeMeta.content = enabled ? "dark" : "light";
-  themeColorMeta.content = enabled ? "#111820" : "#7bc5d5";
+  themeColorMeta.content = enabled ? "#111820" : "#fff6dc";
   if (persist && !storageSet(STORAGE_KEYS.theme, enabled ? "dark" : "light")) {
     status("Theme changed, but this browser could not save your preference.", "error");
     return false;

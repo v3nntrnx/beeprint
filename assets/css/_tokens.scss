@@ -15,23 +15,23 @@
   --sky1: #69c5e8;          // bright sky accent
   --sky2: #dff6fb;          // pale sky wash
   --aqua: #17aeb1;          // primary aqua accent
-  --honey: #ffd23d;         // primary honey yellow
+  --honey: #f6b73c;         // primary honey yellow (Hive palette)
   --honey2: #a9651c;        // deep honey / amber-brown
-  --ink: #352b1e;           // primary text (bark)
-  --ink2: #625541;          // muted text
-  --ok: #328447;            // success / done
-  --bad: #b43e36;           // error / danger
-  --red: #d65045;           // red pollen / extract accent
-  --blue: #3989bd;          // blue pollen / extract accent
+  --ink: #3b2410;           // primary text (Hive bark)
+  --ink2: #6b4a2a;          // muted text (AA on cream/white)
+  --ok: #2a7039;            // success / done (AA text on light)
+  --bad: #b43e36;           // error / danger (AA text on light)
+  --red: #d9453d;           // red pollen / extract accent (Hive, border/fill)
+  --blue: #3e8ede;          // blue pollen / extract accent (Hive, border/fill)
 
   // --------------------------------------------------------------------------
   // Structural colors (currently hard-coded across rules).
   // --------------------------------------------------------------------------
-  --bg: #7bc5d5;                    // page background behind the artwork
-  --wood-border: #93612b;           // panel / card border
-  --wood-shadow: #795126;           // hard offset shadow under raised panels
-  --panel-top: #fffef5;             // raised panel gradient, top stop
-  --panel-bottom: #fff9e3;          // raised panel gradient, bottom stop
+  --bg: #fff6dc;                    // page background (Hive cream)
+  --wood-border: #3b2410;           // panel / card border (Hive bark outline)
+  --wood-shadow: #2a1808;           // hard offset shadow under raised panels
+  --panel-top: #ffffff;             // raised panel gradient, top stop (Hive surface)
+  --panel-bottom: #fff7e6;          // raised panel gradient, bottom stop (warm white)
   --white: #fff;                    // pure white (highlights, text on dark)
   --black: #000;                    // pure black (tutorial mask stop)
   --brown-deep: #6b3f00;            // dark brown text on honey
@@ -57,7 +57,8 @@
   --gold: #c18a2e;                  // metallic gold (brand border)
   --gold-mid: #ad741f;              // mid gold (guide list marker)
   --gold-deep: #9b791c;             // dark gold/olive (edge label stroke)
-  --amber: #b36b00;                 // amber/orange heading text
+  --amber: #c77a0a;                 // brand amber (accents / borders / large text)
+  --amber-strong: #8a5200;          // AA-compliant amber text (small headings)
   --amber-mid: #9a5b00;             // medium amber (todo / missing)
   --amber-deep: #844a08;            // dark amber (save indicator text)
   --honey-cream: #fff1d2;           // warm cream (save indicator bg)
@@ -115,8 +116,8 @@
   --edge-hot: #ce790e;              // highlighted graph edge stroke
 
   // Channel triplets for rgba() usage (single source; alpha supplied at use).
-  --brown-rgb: 135 82 27;           // #87521b (scrollbar, borders)
-  --wood-border-rgb: 147 97 43;     // #93612b (focus-bar divider, alpha)
+  --brown-rgb: 59 36 16;            // #3b2410 (bark: scrollbar, borders)
+  --wood-border-rgb: 59 36 16;      // #3b2410 (bark: focus-bar divider, alpha)
   --brown-warm-rgb: 104 66 23;      // #684217 (progress bar inset shadow, alpha)
   --backdrop-rgb: 38 48 48;         // #263030 (dialog backdrop, alpha)
   --shade-rgb: 25 36 39;            // #192427 (tutorial shade, alpha)
@@ -124,7 +125,7 @@
   --pale-yellow-rgb: 255 248 168;   // #fff8a8 (tutorial target glow, alpha)
   --black-rgb: 0 0 0;               // #000 (dark-theme shadows / text-shadows)
   --white-rgb: 255 255 255;         // #fff (highlights, text shadows)
-  --ink-rgb: 53 43 30;              // #352b1e (soft ink shadows)
+  --ink-rgb: 59 36 16;              // #3b2410 (bark: soft ink shadows)
   --warm-white-rgb: 255 253 244;    // #fffdf4 (scroller / graph-pan / dialog)
   --honey-rgb: 255 210 61;          // #ffd23d (honey glows / tints)
   --honey-bright-rgb: 255 211 74;   // #ffd34a (edge hot glow, alpha)
