@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { consumeGoalMaterials, goalProgress, makePlan, remaining, totalCraftingMinutes } from "./core.js";
+import { consumeGoalMaterials, goalProgress, makePlan, percentComplete, remaining, sliderState, totalCraftingMinutes } from "./core.js";
 
 const data = {
   items: { swirled_waxes: {}, hard_waxes: {}, soft_waxes: {} },
@@ -59,4 +59,57 @@ test("purchasing a goal requires all gather materials and respects gather-only r
 
   assert.equal(notReady, null);
   assert.deepEqual(ready, { swirled_waxes: 0, hard_waxes: 20 });
+});
+
+test("sliderState aligns thumb value with progress bar when intermediates cover demand", () => {
+  const basePlan = makePlan(data, {}, ["planter"]);
+  const partialPlan = makePlan(data, { swirled_waxes: 1 }, ["planter"]);
+  const pct = percentComplete(basePlan.demand, data, partialPlan, {}, "soft_waxes");
+  const state = sliderState(basePlan.demand.soft_waxes, partialPlan.demand.soft_waxes, 0);
+
+  assert.equal(state.covered, 9);
+  assert.equal(state.value, 9);
+  assert.equal(state.max, 18);
+  assert.equal(state.pct, pct);
+  assert.equal((state.value / state.max) * 100, state.pct);
+
+  const withOwn = sliderState(basePlan.demand.soft_waxes, partialPlan.demand.soft_waxes, 3);
+  const pctWithOwn = percentComplete(basePlan.demand, data, partialPlan, { soft_waxes: 3 }, "soft_waxes");
+  assert.equal(withOwn.value, 12);
+  assert.ok(Math.abs(withOwn.pct - pctWithOwn) < 1e-12);
+  assert.equal((withOwn.value / withOwn.max) * 100, withOwn.pct);
+});
+
+test("purchasing a goal requires but does not consume quests, badges, or cog amulets", () => {
+  const milestoneData = {
+    items: {
+      honey: {},
+      cadet_badges: {},
+      bucko_quests: {},
+      diamond_cog_amulets: {},
+      red_drives: {},
+    },
+    recipes: {},
+    goals: {
+      sprinkler: { cost: { honey: 100, cadet_badges: 10 } },
+      tide_popper: { cost: { honey: 100, bucko_quests: 250 } },
+      digital_bee: { cost: { red_drives: 5, diamond_cog_amulets: 1 } },
+    },
+    order: [],
+    rawItems: ["honey", "cadet_badges", "bucko_quests", "diamond_cog_amulets", "red_drives"],
+  };
+
+  assert.equal(consumeGoalMaterials(milestoneData, { honey: 100, cadet_badges: 9 }, "sprinkler"), null);
+  assert.deepEqual(
+    consumeGoalMaterials(milestoneData, { honey: 150, cadet_badges: 10 }, "sprinkler"),
+    { honey: 50, cadet_badges: 10 },
+  );
+  assert.deepEqual(
+    consumeGoalMaterials(milestoneData, { honey: 100, bucko_quests: 250 }, "tide_popper"),
+    { honey: 0, bucko_quests: 250 },
+  );
+  assert.deepEqual(
+    consumeGoalMaterials(milestoneData, { red_drives: 5, diamond_cog_amulets: 1 }, "digital_bee"),
+    { red_drives: 0, diamond_cog_amulets: 1 },
+  );
 });

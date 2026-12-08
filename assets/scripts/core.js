@@ -4,6 +4,18 @@
 export const MAX_INVENTORY_COUNT = 1e13;
 export const BLENDER_CRAFT_MINUTES = 5;
 
+export const NON_CONSUMABLE_ITEMS = new Set([
+  "cadet_badges",
+  "hotshot_badges",
+  "ace_badges",
+  "master_badges",
+  "grandmaster_badges",
+  "riley_quests",
+  "bucko_quests",
+  "gold_cog_amulets",
+  "diamond_cog_amulets",
+]);
+
 const COMPACT_UNITS = [
   [1e12, "T"],
   [1e9, "B"],
@@ -125,8 +137,13 @@ export function consumeGoalMaterials(data, inventory, goal, options = {}) {
     if ((plan.demand[key] || 0) > 0 && remaining(data, plan, inventory, key) > 0) return null;
   }
 
+  const nonConsumable = options.nonConsumable instanceof Set
+    ? options.nonConsumable
+    : new Set(options.nonConsumable || data.nonConsumableItems || NON_CONSUMABLE_ITEMS);
+
   const result = { ...inventory };
   for (const [key, quantity] of Object.entries(plan.demand)) {
+    if (nonConsumable.has(key)) continue;
     const owned = result[key] || 0;
     result[key] = owned - Math.min(owned, quantity);
   }
@@ -153,4 +170,21 @@ export function goalProgress(data, inventory, goal, basePlan, options = {}) {
     const left = remaining(data, plan, inventory, key);
     return total + 100 * (1 - left / baseline.demand[key]);
   }, 0) / keys.length;
+}
+
+/**
+ * Compute slider bounds and fill percentage for an item card so the range
+ * thumb stays aligned with the progress bar, including progress covered by
+ * already-owned intermediates.
+ */
+export function sliderState(gross, demand, own) {
+  const g = Math.max(0, Number(gross) || 0);
+  const d = Math.max(0, Number(demand) || 0);
+  const o = Math.max(0, Number(own) || 0);
+  const covered = Math.max(0, g - d);
+  const effective = covered + o;
+  const max = Math.max(g, effective, 1);
+  const value = Math.min(effective, max);
+  const pct = (value / max) * 100;
+  return { covered, effective, max, value, pct };
 }

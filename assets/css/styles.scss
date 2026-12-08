@@ -144,6 +144,8 @@ h2 {
 }
 
 .graph-area {
+  position: relative;
+  overflow: hidden;
   background: rgb(var(--warm-white-rgb) / .62)
 }
 
@@ -314,10 +316,17 @@ body.graph-panning {
     display: inline-grid
   }
 
+  .sidebar-utilities {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 5px;
+    margin: 0 0 8px
+  }
+
   .theme-toggle {
     width: 44px;
     height: 44px;
-    margin: 5px auto;
+    margin: 0;
     padding: 8px
   }
 
@@ -398,10 +407,9 @@ body.graph-panning {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: 20px 58px 12px 16px;
+  padding: 14px 58px 12px 16px;
   border-radius: 11px 11px 0 0;
-  background: linear-gradient(135deg, var(--honey-pale) 0%, var(--honey-soft) 68%, var(--honey-warm) 100%);
-  border-bottom: 1px solid var(--gold)
+  background: linear-gradient(180deg, var(--honey-pale) 0%, var(--honey-soft) 68%, var(--honey-warm) 100%)
 }
 
 .credits-button {
@@ -462,48 +470,34 @@ body.graph-panning {
 }
 
 .drip path {
-  fill: var(--honey)
-}
-
-// Bee-stripe accents (header + dividers only, never behind text).
-.brand::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  left: 16px;
-  width: 120px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: repeating-linear-gradient(135deg, var(--honey) 0 9px, var(--brown-title) 9px 18px);
-  opacity: .9;
-  pointer-events: none
-}
-
-.side h2::after,
-.panel h2::after {
-  content: "";
-  display: block;
-  width: 46px;
-  height: 5px;
-  margin-top: 6px;
-  border-radius: var(--radius-pill);
-  background: repeating-linear-gradient(135deg, var(--honey) 0 7px, var(--brown-title) 7px 14px);
-  opacity: .85
+  fill: var(--honey-warm)
 }
 
 .side .in {
   padding: 0 var(--space-4)
 }
 
+.sidebar-utilities {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+  margin: 0 0 var(--space-3)
+}
+
 .progression-guide-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
-  margin-bottom: var(--space-3);
-  color: var(--ink2);
-  border-color: var(--teal-muted);
+  margin: 0;
+  padding: 7px 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  background: var(--honey-cream);
+  border-color: var(--wood-border);
+  box-shadow: 0 2px 0 var(--wood-shadow);
   text-shadow: none
 }
 
@@ -522,11 +516,16 @@ body.graph-panning {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
   width: 100%;
-  margin-bottom: var(--space-3);
-  color: var(--ink2);
-  border-color: var(--teal-muted);
+  margin: 0;
+  padding: 7px 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--brown-deep);
+  background: var(--honey-cream);
+  border-color: var(--wood-border);
+  box-shadow: 0 2px 0 var(--wood-shadow);
   text-shadow: none
 }
 
@@ -545,7 +544,7 @@ body.graph-panning {
 .compact-sidebar .progression-guide-button {
   width: 44px;
   height: 44px;
-  margin: 0 auto 5px;
+  margin: 0;
   padding: 8px
 }
 
@@ -556,7 +555,7 @@ body.graph-panning {
 .compact-sidebar .tutorial-replay-button {
   width: 44px;
   height: 44px;
-  margin: 0 auto 5px;
+  margin: 0;
   padding: 8px
 }
 
@@ -1119,6 +1118,66 @@ select:focus-visible {
   white-space: nowrap
 }
 
+.graph-legend-menu {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 6;
+
+  &:hover .graph-legend-trigger,
+  &:focus-within .graph-legend-trigger {
+    opacity: 1;
+    border-color: var(--wood-border);
+    background: var(--cream-white);
+    color: var(--ink)
+  }
+
+  &:hover .graph-legend-popover,
+  &:focus-within .graph-legend-popover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0)
+  }
+}
+
+.graph-legend-trigger {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: var(--outline-width) solid rgb(var(--brown-warm-rgb) / .35);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink2);
+  box-shadow: none;
+  text-shadow: none;
+  font-size: .85rem;
+  font-weight: 800;
+  line-height: 1;
+  opacity: .75;
+  transition: opacity .15s, background-color .15s, border-color .15s, color .15s
+}
+
+.graph-legend-popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
+  gap: 8px 14px;
+  padding: 11px 13px;
+  border: var(--outline-width) solid var(--wood-border);
+  border-radius: var(--radius-lg);
+  background: var(--cream-white);
+  box-shadow: 0 3px 0 var(--wood-shadow), 0 10px 24px rgb(var(--brown-warm-rgb) / .18);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity .15s, transform .15s
+}
+
 .graph-zoom {
   display: flex;
   align-items: center;
@@ -1534,8 +1593,18 @@ input {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  margin-top: var(--space-2)
+  width: 38px;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  color: var(--brown-deep);
+  background: var(--honey-cream);
+  border-color: var(--wood-border);
+  box-shadow: 0 2px 0 var(--wood-shadow)
+}
+
+.theme-toggle-label {
+  display: none
 }
 
 .theme-toggle-icon {
@@ -1677,6 +1746,14 @@ input {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   user-select: text
+}
+
+.need-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap
 }
 
 .need {
@@ -2540,6 +2617,12 @@ input {
     white-space: normal
   }
 
+  .graph-legend-popover {
+    grid-template-columns: 1fr;
+    right: 0;
+    max-width: calc(100vw - 24px)
+  }
+
   .graph-export {
     flex: 1 1 100%;
     width: 100%;
@@ -2631,6 +2714,25 @@ html[data-theme="dark"] .graph-legend {
   text-shadow: 0 1px 2px rgb(var(--black-rgb) / .9), 0 0 5px rgb(var(--black-rgb) / .65)
 }
 
+html[data-theme="dark"] .graph-legend-trigger {
+  color: var(--ink2);
+  border-color: rgb(var(--white-rgb) / .28);
+  background: transparent
+}
+
+html[data-theme="dark"] .graph-legend-menu:hover .graph-legend-trigger,
+html[data-theme="dark"] .graph-legend-menu:focus-within .graph-legend-trigger {
+  color: var(--ink);
+  border-color: var(--dark-border-2);
+  background: var(--dark-surface-2)
+}
+
+html[data-theme="dark"] .graph-legend-popover {
+  border-color: var(--dark-border);
+  background: var(--dark-surface-2);
+  box-shadow: var(--shadow-raised-dark)
+}
+
 html[data-theme="dark"] .legend-step {
   color: var(--dark-teal-text)
 }
@@ -2688,8 +2790,12 @@ html[data-theme="dark"] .mobile-view-tabs button[aria-pressed="true"] {
   background: var(--dark-on-bg)
 }
 
+html[data-theme="dark"] .progression-guide-button,
+html[data-theme="dark"] .tutorial-replay-button,
 html[data-theme="dark"] .theme-toggle {
-  color: var(--dark-btn-text)
+  color: var(--dark-btn-text);
+  border-color: var(--dark-border-2);
+  background: var(--dark-surface-3)
 }
 
 html[data-theme="dark"] .save-indicator {
@@ -2808,7 +2914,7 @@ html[data-theme="dark"] .empty-plan h2 {
   color: var(--dark-teal-text)
 }
 
-html[data-theme="dark"] input,
+html[data-theme="dark"] input:not([type="range"]),
 html[data-theme="dark"] select {
   color: var(--ink);
   border-color: var(--dark-input-border);
